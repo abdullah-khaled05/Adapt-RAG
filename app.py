@@ -1,225 +1,148 @@
+"""ADAPT-RAG Streamlit app.
 
+Run with:  streamlit run app.py
+"""
+
+from __future__ import annotations
+
+import hashlib
+import time
 from pathlib import Path
 
-import pymupdf
 import streamlit as st
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics.pairwise import cosine_similarity
+
+from adapt_rag import STRATEGIES, AdaptRAG, get_settings
+from adapt_rag.generator import ExtractiveGenerator
+
+SAMPLE_PDF = Path(__file__).resolve().parent / "data" / "report.pdf"
+ROUTE_LABELS = {
+    "text": "📝 Text RAG",
+    "visual": "🖼️ Pixel RAG (page images)",
+    "hybrid": "🔀 Hybrid (text + page images)",
+}
+MODE_LABELS = {
+    "auto": "Auto (adaptive router)",
+    "text": "Text only",
+    "visual": "Page images only",
+    "hybrid": "Hybrid",
+    "clip": "CLIP baseline (no captions)",
+}
+
+st.set_page_config(page_title="ADAPT-RAG", page_icon="📄", layout="wide")
 
 
-from pixel_retriever import (
-    build_pixel_index,
-    search_pixel_pages,
-)
-
-# --------------------------------------------------
-# 1. Project paths
-# --------------------------------------------------
-
-BASE_DIR = Path(__file__).resolve().parent
-PDF_PATH = BASE_DIR / "data" / "report.pdf"
-IMAGE_DIR = BASE_DIR / "screenshots"
-
-st.set_page_config(
-    page_title="ADAPT-RAG MVP",
-    page_icon="📄",
-    layout="wide",
-)
-
-# --------------------------------------------------
-# 2. Extract text from PDF pages
-# --------------------------------------------------
-
-@st.cache_data
-def load_document(pdf_path, modified_time):
-    doc = pymupdf.open(pdf_path)
-
-    pages = []
-
-    for page_number, page in enumerate(doc):
-        pages.append({
-            "page_number": page_number + 1,
-            "text": page.get_text("text"),
-        })
-
-    doc.close()
-    return pages
+@st.cache_resource(show_spinner=False, max_entries=3)
+def load_pipeline(pdf_bytes: bytes, name: str, _key: str) -> AdaptRAG:
+    return AdaptRAG(pdf_bytes, name=name)
 
 
-# --------------------------------------------------
-# 3. Split page text into smaller chunks
-# --------------------------------------------------
-
-def create_chunks(pages, chunk_size=180, overlap=40):
-    chunks = []
-
-    for page in pages:
-        words = page["text"].split()
-
-        if not words:
-            continue
-
-        start = 0
-
-        while start < len(words):
-            end = start + chunk_size
-
-            chunks.append({
-                "page_number": page["page_number"],
-                "text": " ".join(words[start:end]),
-            })
-
-            if end >= len(words):
-                break
-
-            start = end - overlap
-
-    return chunks
-
-
-# --------------------------------------------------
-# 4. Retrieve relevant text or pages
-# --------------------------------------------------
-
-def rank_items(query, items, text_key):
-    if not items:
-        return []
-
-    documents = [item[text_key] for item in items]
-
-    vectorizer = TfidfVectorizer(
-        stop_words="english",
-        ngram_range=(1, 2),
-    )
-
-    try:
-        matrix = vectorizer.fit_transform(documents + [query])
-    except ValueError:
-        return []
-
-    query_vector = matrix[-1]
-    document_vectors = matrix[:-1]
-
-    scores = cosine_similarity(
-        query_vector,
-        document_vectors,
-    ).flatten()
-
-    ranked_indices = scores.argsort()[::-1]
-
-    return [
-        (items[i], float(scores[i]))
-        for i in ranked_indices
-        if scores[i] > 0
-    ]
-
-
-# --------------------------------------------------
-# 5. Query-aware router
-# --------------------------------------------------
-
-VISUAL_KEYWORDS = [
-    "chart", "graph", "diagram", "figure", "plot",
-    "image", "visual", "screenshot", "flowchart",
-    "table", "draw", "shown", "illustration",
-]
-
-
-def route_query(query):
-    words = query.lower().replace("-", " ").split()
-
-    if any(
-        keyword in words
-        for keyword in VISUAL_KEYWORDS
-    ):
-        return "PIXEL RAG"
-
-    return "TEXT RAG"
-
-
-# --------------------------------------------------
-# 6. Main application
-# --------------------------------------------------
-
-st.title("ADAPT-RAG")
-st.caption(
-    "Adaptive retrieval: choose between text retrieval "
-    "and rendered PDF page retrieval."
-)
-
-if not PDF_PATH.exists():
-    st.error(f"PDF not found: {PDF_PATH}")
-    st.stop()
-
-pages = load_document(
-    str(PDF_PATH),
-    PDF_PATH.stat().st_mtime,
-)
-
-chunks = create_chunks(pages)
-
-if not chunks:
-    st.warning(
-        "No extractable text was found. "
-        "This PDF may be scanned or image-based."
-    )
-
-query = st.text_input(
-    "Ask a question about your PDF",
-    placeholder="Example: Explain the main findings",
-)
-
-@st.cache_resource
-def get_pixel_index():
-    return build_pixel_index()
-
-if st.button("Search document", type="primary"):
-    if not query.strip():
-        st.warning("Please enter a question first.")
+# ---------------------------------------------------------------- sidebar
+settings = get_settings()
+with st.sidebar:
+    st.header("Document")
+    upload = st.file_uploader("Upload a PDF", type=["pdf"])
+    if upload is not None:
+        pdf_bytes, pdf_name = upload.getvalue(), upload.name
+    elif SAMPLE_PDF.exists():
+        pdf_bytes, pdf_name = SAMPLE_PDF.read_bytes(), SAMPLE_PDF.name
+        st.caption(f"Using the sample document `{pdf_name}`.")
+    else:
+        st.info("Upload a PDF to begin.")
         st.stop()
 
-    route = route_query(query)
+    st.header("Retrieval")
+    mode = st.selectbox(
+        "Mode", STRATEGIES, format_func=MODE_LABELS.get,
+        help="Auto lets the router choose per question. The others force one route "
+             "(useful for comparing approaches).",
+    )
+    generate = st.toggle("Generate an answer", value=True,
+                         help="Uses a local model through Ollama. Off = retrieval only.")
 
-    st.subheader("Retrieval decision")
-    st.info(f"Selected route: {route}")
+    st.header("Models")
+    st.caption(f"Text: `{settings.text_model}`")
+    st.caption(f"Page images: `{settings.visual_model}`")
+    st.caption(f"Answers: `{settings.llm_model}` via Ollama")
 
-    if route == "TEXT RAG":
-        results = rank_items(query, chunks, "text")
+# ---------------------------------------------------------------- indexing
+key = hashlib.sha1(pdf_bytes).hexdigest()
+with st.spinner(f"Indexing {pdf_name} (first time only)…"):
+    try:
+        rag = load_pipeline(pdf_bytes, pdf_name, key)
+    except ValueError as exc:
+        st.error(str(exc))
+        st.stop()
 
-        st.subheader("Retrieved text evidence")
+doc = rag.doc
+n_figures = sum(len(p.captions) for p in doc.pages)
+st.title("ADAPT-RAG")
+st.caption(
+    "Adaptive retrieval-augmented generation over PDFs: each question is routed to "
+    "text retrieval, page-image retrieval, or both."
+)
+c1, c2, c3 = st.columns(3)
+c1.metric("Pages", len(doc.pages))
+c2.metric("Text chunks", len(rag.text_index.chunks))
+c3.metric("Figure / table captions", n_figures)
+if not doc.has_text:
+    st.warning("This PDF has little extractable text (it may be scanned), "
+               "so questions will be answered from page images.")
 
-        if not results:
-            st.warning("No matching text was found.")
-        else:
-            for item, score in results[:5]:
-                with st.expander(
-                    f"Page {item['page_number']} | Score: {score:.3f}",
-                    expanded=True,
-                ):
-                    st.write(item["text"])
+gen, gen_status = rag.generator()
+if generate and isinstance(gen, ExtractiveGenerator):
+    st.info(f"Answer model unavailable: {gen_status} Showing the best passage instead.")
 
-   
-    else:
-        st.subheader("Pixel RAG: Visual Retrieval")
+# ---------------------------------------------------------------- question
+with st.form("ask"):
+    question = st.text_input(
+        "Ask a question about the document",
+        placeholder="e.g. What does Figure 2.3 show?  /  What sampling rate was used?",
+    )
+    submitted = st.form_submit_button("Ask", type="primary")
 
-        with st.spinner("Searching page images..."):
-            image_paths, image_embeddings = get_pixel_index()
+if submitted:
+    if not question.strip():
+        st.warning("Please enter a question.")
+        st.stop()
 
-            results = search_pixel_pages(
-                query,
-                image_paths,
-                image_embeddings,
-                top_k=3,
-            )
+    t0 = time.perf_counter()
+    retrieval = rag.retrieve(question, mode)
+    retrieve_s = time.perf_counter() - t0
+    decision = retrieval.decision
 
-        for result in results:
-            st.markdown(
-                f"### {result['page']} | "
-                f"Similarity: {result['score']:.3f}"
-            )
+    st.subheader("Routing decision")
+    st.markdown(f"**{ROUTE_LABELS[decision.route]}**  ·  retrieved in {retrieve_s:.2f} s")
+    for reason in decision.reasons:
+        st.markdown(f"- {reason}")
+    with st.expander("Router signals"):
+        st.json(decision.signals)
 
-            st.image(
-                result["image_path"],
-                caption=f"Retrieved {result['page']}",
-                use_container_width=True,
-            )
+    evidence = rag.evidence_for(retrieval)
+    if generate:
+        st.subheader("Answer")
+        t1 = time.perf_counter()
+        try:
+            st.write_stream(gen.stream(question, evidence))
+        except Exception as exc:  # network errors, model errors
+            st.error(f"Answer generation failed: {exc}")
+            st.write_stream(ExtractiveGenerator().stream(question, evidence))
+        st.caption(f"{gen.name} · {time.perf_counter() - t1:.1f} s")
+
+    st.subheader("Evidence")
+    tab_pages, tab_text = st.tabs(["Pages", "Text passages"])
+    with tab_pages:
+        cols = st.columns(3)
+        for col, page in zip(cols, retrieval.pages[:3]):
+            with col:
+                st.image(doc.page(page.page).image_path, use_container_width=True)
+                st.caption(f"Page {page.page} · score {page.score:.3f}")
+    with tab_text:
+        shown = 0
+        for hit in retrieval.chunks:
+            if shown == 5:
+                break
+            shown += 1
+            with st.expander(f"Page {hit.chunk.page} · score {hit.score:.3f} "
+                             f"(semantic {hit.dense:.2f}, keyword {hit.lexical:.2f})",
+                             expanded=shown == 1):
+                st.write(hit.chunk.text)
