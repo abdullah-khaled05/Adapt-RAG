@@ -92,7 +92,7 @@ class OllamaGenerator:
             "model": s.llm_model,
             "messages": [{"role": "system", "content": SYSTEM_PROMPT}, user],
             "stream": True,
-            "options": {"temperature": 0.1},
+            "options": {"temperature": 0.1, "num_ctx": s.llm_num_ctx},
         }
         with requests.post(
             f"{s.ollama_url}/api/chat", json=payload, stream=True, timeout=s.llm_timeout_s

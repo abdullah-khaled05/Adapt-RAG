@@ -166,7 +166,7 @@ def ingest_pdf(
     manifest_path = directory / "manifest.json"
 
     if manifest_path.exists():
-        manifest = json.loads(manifest_path.read_text())
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         if manifest.get("version") == MANIFEST_VERSION:
             pages = []
             for raw in manifest["pages"]:
@@ -211,5 +211,5 @@ def ingest_pdf(
         "name": name,
         "pages": [asdict(p) for p in pages],
     }
-    manifest_path.write_text(json.dumps(manifest, indent=1))
+    manifest_path.write_text(json.dumps(manifest, indent=1), encoding="utf-8")
     return Document(doc_id, name, directory, pages)

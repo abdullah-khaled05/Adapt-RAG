@@ -42,6 +42,9 @@ class Settings:
         default_factory=lambda: _env("OLLAMA_URL", "http://localhost:11434")
     )
     llm_timeout_s: int = 600
+    # Context window requested from Ollama. Its default (4096) is too small for
+    # two page images plus text excerpts.
+    llm_num_ctx: int = field(default_factory=lambda: int(_env("ADAPT_RAG_NUM_CTX", "8192")))
     # Page images sent to the vision-language model are downscaled to this
     # longest side; smaller images keep CPU generation time reasonable.
     llm_image_max_side: int = 1024

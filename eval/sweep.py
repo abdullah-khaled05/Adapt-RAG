@@ -34,7 +34,7 @@ def score(rag: AdaptRAG, questions: list[dict], strategy: str) -> tuple[float, f
 
 
 def main() -> None:
-    spec = json.loads((ROOT_DIR / "eval" / "questions.json").read_text())
+    spec = json.loads((ROOT_DIR / "eval" / "questions.json").read_text(encoding="utf-8"))
     questions = spec["questions"]
     rag = AdaptRAG(ROOT_DIR / spec["document"])
     base = rag.settings
@@ -58,7 +58,7 @@ def main() -> None:
 
     out = ROOT_DIR / "eval" / "results" / "sweep.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(rows, indent=1))
+    out.write_text(json.dumps(rows, indent=1), encoding="utf-8")
 
 
 if __name__ == "__main__":

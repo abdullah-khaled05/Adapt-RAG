@@ -53,7 +53,7 @@ def summarise(rows: list[dict]) -> dict:
 
 
 def run(questions_path: Path, out_dir: Path, answers: bool = False) -> dict:
-    spec = json.loads(questions_path.read_text())
+    spec = json.loads(questions_path.read_text(encoding="utf-8"))
     pdf = ROOT_DIR / spec["document"]
     rag = AdaptRAG(pdf)
     rag.retrieve("warm up", "hybrid")  # load models before timing
@@ -109,13 +109,13 @@ def run(questions_path: Path, out_dir: Path, answers: bool = False) -> dict:
         results["answers"] = evaluate_answers(rag, spec["questions"])
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "results.json").write_text(json.dumps(results, indent=2))
-    with open(out_dir / "per_question.csv", "w", newline="") as f:
+    (out_dir / "results.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
+    with open(out_dir / "per_question.csv", "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         writer.writeheader()
         for r in rows:
             writer.writerow({**r, "latency_s": round(r["latency_s"], 4)})
-    (out_dir / "results.md").write_text(to_markdown(results))
+    (out_dir / "results.md").write_text(to_markdown(results), encoding="utf-8")
     return results
 
 
