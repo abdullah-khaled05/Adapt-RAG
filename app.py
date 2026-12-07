@@ -33,7 +33,11 @@ st.set_page_config(page_title="ADAPT-RAG", page_icon="📄", layout="wide")
 
 @st.cache_resource(show_spinner=False, max_entries=3)
 def load_pipeline(pdf_bytes: bytes, name: str, _key: str) -> AdaptRAG:
-    return AdaptRAG(pdf_bytes, name=name)
+    rag = AdaptRAG(pdf_bytes, name=name)
+    # Load the query encoders now, so the first question is not slowed down
+    # by model loading (tens of seconds on a CPU).
+    rag.retrieve("warm up", "hybrid")
+    return rag
 
 
 # ---------------------------------------------------------------- sidebar
