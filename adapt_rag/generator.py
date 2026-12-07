@@ -97,7 +97,15 @@ class OllamaGenerator:
         with requests.post(
             f"{s.ollama_url}/api/chat", json=payload, stream=True, timeout=s.llm_timeout_s
         ) as resp:
-            resp.raise_for_status()
+            if resp.status_code != 200:
+                try:
+                    detail = resp.json().get("error", resp.text)
+                except ValueError:
+                    detail = resp.text
+                raise RuntimeError(
+                    f"Ollama returned HTTP {resp.status_code} for model "
+                    f"'{s.llm_model}': {detail}"
+                )
             for line in resp.iter_lines():
                 if not line:
                     continue

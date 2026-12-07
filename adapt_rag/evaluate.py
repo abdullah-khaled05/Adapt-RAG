@@ -127,11 +127,21 @@ def evaluate_answers(rag: AdaptRAG, questions: list[dict]) -> dict:
     for q in questions:
         if not q.get("answer_keywords"):
             continue
-        ans = rag.answer(q["question"], "auto")
+        try:
+            ans = rag.answer(q["question"], "auto")
+        except Exception as exc:  # keep going; report the failure
+            print(f"{q['id']}: generation failed: {exc}")
+            details.append({"id": q["id"], "correct": False, "error": str(exc)})
+            scored.append(False)
+            continue
         ok = all(kw.lower() in ans.text.lower() for kw in q["answer_keywords"])
         scored.append(ok)
         latencies.append(ans.timings["generate_s"])
         details.append({"id": q["id"], "correct": ok, "answer": ans.text})
+        print(f"{q['id']}: {'OK ' if ok else 'MISS'} {ans.timings['generate_s']:.0f}s")
+    errors = [d["error"] for d in details if "error" in d]
+    if errors and len(errors) == len(details):
+        return {"skipped": f"Every generation failed. First error: {errors[0]}"}
     return {
         "model": rag.settings.llm_model,
         "n": len(scored),
