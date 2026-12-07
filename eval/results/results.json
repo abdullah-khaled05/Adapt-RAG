@@ -7,7 +7,7 @@
         "hit@3": 0.722,
         "hit@5": 0.75,
         "mrr": 0.608,
-        "latency_s": 0.088
+        "latency_s": 0.011
       },
       "text_questions": {
         "n": 18,
@@ -15,7 +15,7 @@
         "hit@3": 0.944,
         "hit@5": 0.944,
         "mrr": 0.861,
-        "latency_s": 0.157
+        "latency_s": 0.011
       },
       "visual_questions": {
         "n": 18,
@@ -23,7 +23,7 @@
         "hit@3": 0.5,
         "hit@5": 0.556,
         "mrr": 0.355,
-        "latency_s": 0.02
+        "latency_s": 0.011
       },
       "visual_with_reference": {
         "n": 11,
@@ -31,7 +31,7 @@
         "hit@3": 0.273,
         "hit@5": 0.364,
         "mrr": 0.172,
-        "latency_s": 0.021
+        "latency_s": 0.011
       },
       "visual_no_reference": {
         "n": 7,
@@ -39,7 +39,7 @@
         "hit@3": 0.857,
         "hit@5": 0.857,
         "mrr": 0.643,
-        "latency_s": 0.018
+        "latency_s": 0.011
       }
     },
     "clip": {
@@ -49,7 +49,7 @@
         "hit@3": 0.222,
         "hit@5": 0.25,
         "mrr": 0.205,
-        "latency_s": 0.133
+        "latency_s": 0.024
       },
       "text_questions": {
         "n": 18,
@@ -57,7 +57,7 @@
         "hit@3": 0.111,
         "hit@5": 0.111,
         "mrr": 0.09,
-        "latency_s": 0.212
+        "latency_s": 0.024
       },
       "visual_questions": {
         "n": 18,
@@ -65,7 +65,7 @@
         "hit@3": 0.333,
         "hit@5": 0.389,
         "mrr": 0.321,
-        "latency_s": 0.055
+        "latency_s": 0.024
       },
       "visual_with_reference": {
         "n": 11,
@@ -73,7 +73,7 @@
         "hit@3": 0.273,
         "hit@5": 0.273,
         "mrr": 0.263,
-        "latency_s": 0.052
+        "latency_s": 0.023
       },
       "visual_no_reference": {
         "n": 7,
@@ -81,7 +81,7 @@
         "hit@3": 0.429,
         "hit@5": 0.571,
         "mrr": 0.413,
-        "latency_s": 0.06
+        "latency_s": 0.026
       }
     },
     "visual": {
@@ -107,7 +107,7 @@
         "hit@3": 1.0,
         "hit@5": 1.0,
         "mrr": 0.944,
-        "latency_s": 0.026
+        "latency_s": 0.025
       },
       "visual_with_reference": {
         "n": 11,
@@ -115,7 +115,7 @@
         "hit@3": 1.0,
         "hit@5": 1.0,
         "mrr": 1.0,
-        "latency_s": 0.027
+        "latency_s": 0.025
       },
       "visual_no_reference": {
         "n": 7,
@@ -123,7 +123,7 @@
         "hit@3": 1.0,
         "hit@5": 1.0,
         "mrr": 0.857,
-        "latency_s": 0.025
+        "latency_s": 0.026
       }
     },
     "hybrid": {
@@ -133,7 +133,7 @@
         "hit@3": 0.611,
         "hit@5": 0.639,
         "mrr": 0.616,
-        "latency_s": 0.025
+        "latency_s": 0.026
       },
       "text_questions": {
         "n": 18,
@@ -149,7 +149,7 @@
         "hit@3": 1.0,
         "hit@5": 1.0,
         "mrr": 0.972,
-        "latency_s": 0.023
+        "latency_s": 0.026
       },
       "visual_with_reference": {
         "n": 11,
@@ -157,7 +157,7 @@
         "hit@3": 1.0,
         "hit@5": 1.0,
         "mrr": 1.0,
-        "latency_s": 0.023
+        "latency_s": 0.025
       },
       "visual_no_reference": {
         "n": 7,
@@ -165,7 +165,7 @@
         "hit@3": 1.0,
         "hit@5": 1.0,
         "mrr": 0.929,
-        "latency_s": 0.025
+        "latency_s": 0.027
       }
     },
     "auto": {
@@ -175,7 +175,7 @@
         "hit@3": 0.944,
         "hit@5": 0.944,
         "mrr": 0.906,
-        "latency_s": 0.018
+        "latency_s": 0.019
       },
       "text_questions": {
         "n": 18,
@@ -183,7 +183,7 @@
         "hit@3": 0.889,
         "hit@5": 0.889,
         "mrr": 0.839,
-        "latency_s": 0.011
+        "latency_s": 0.012
       },
       "visual_questions": {
         "n": 18,
@@ -199,7 +199,7 @@
         "hit@3": 1.0,
         "hit@5": 1.0,
         "mrr": 1.0,
-        "latency_s": 0.025
+        "latency_s": 0.024
       },
       "visual_no_reference": {
         "n": 7,
@@ -207,7 +207,7 @@
         "hit@3": 1.0,
         "hit@5": 1.0,
         "mrr": 0.929,
-        "latency_s": 0.026
+        "latency_s": 0.028
       }
     }
   },
@@ -227,8 +227,131 @@
     }
   },
   "build_timings_s": {
-    "ingest_s": 0.4592154040000018,
-    "text_index_s": 0.05546257199999971,
-    "visual_index_s": 0.0007211779999991563
+    "ingest_s": 0.02621680000447668,
+    "text_index_s": 0.08001360000343993,
+    "visual_index_s": 0.002293800003826618
+  },
+  "answers": {
+    "model": "qwen2.5vl:3b",
+    "n": 23,
+    "keyword_accuracy": 0.957,
+    "mean_generation_s": 77.6,
+    "details": [
+      {
+        "id": "T01",
+        "correct": true,
+        "answer": "IFAB did not allow the use of wearable technology during official competition until 2016."
+      },
+      {
+        "id": "T02",
+        "correct": true,
+        "answer": "The Vector S7 tracking devices recorded at a sampling rate of 10 Hz."
+      },
+      {
+        "id": "T03",
+        "correct": true,
+        "answer": "The analysed match lasted 97 minutes including stoppage time. This can be found on page 42 of the document."
+      },
+      {
+        "id": "T04",
+        "correct": true,
+        "answer": "The frame rate of the video data was 59.95 fps."
+      },
+      {
+        "id": "T05",
+        "correct": true,
+        "answer": "A one-way ANOVA was used to compare team tactical measures in different phases. Because of unequal variance, results from Welch's test were used."
+      },
+      {
+        "id": "T06",
+        "correct": true,
+        "answer": "Spatial aggregation of positional data refers to the process of constructing features (tactical measures) from raw data (coordinates) to capture collective behaviour, increasing the interpretability of positional data. This process allows tactical measures to focus on dynamic relations at various levels of play, including the team level, sub-group level, and individual level."
+      },
+      {
+        "id": "T07",
+        "correct": true,
+        "answer": "Besides GPS, the GNSS network includes GLONASS, Galileo, and BeiDou systems."
+      },
+      {
+        "id": "T08",
+        "correct": true,
+        "answer": "A HDOP of 1 to 1.5 is considered as high-quality data (CatapultSports, 2017)."
+      },
+      {
+        "id": "T09",
+        "correct": true,
+        "answer": "A Butterworth low-pass filter and a combination of Butterworth and Kalman filter have been used to smooth GNSS positional data."
+      },
+      {
+        "id": "T10",
+        "correct": true,
+        "answer": "The main findings were: 1) different proportion of short and long phase across four match phases; 2) significantly different team tactical behaviour between IP and each of other phases; 3) from OOP to IP, a larger increase in team width than length; 4) a wider and more dispersed team formation in AD transition than OOP; 5) the similar team tactical behaviour in DA transition and OOP."
+      },
+      {
+        "id": "T11",
+        "correct": false,
+        "answer": "The two approaches for retrieving the coordinates of the pitch location are using a web mapping platform and placing GNSS tracking devices at four corners of the pitch."
+      },
+      {
+        "id": "T12",
+        "correct": true,
+        "answer": "Missing timestamps in the positional dataset are filled through interpolation. This is outlined in Step VI of the workflow, where the start and end timestamps are used to create a synchronous timeline to fill in those missing data points."
+      },
+      {
+        "id": "T13",
+        "correct": true,
+        "answer": "Bolton Wanderers Football Club collaborated on this research programme."
+      },
+      {
+        "id": "T14",
+        "correct": true,
+        "answer": "A team cycles through attacking (in possession), defending (out of possession), and transitions between attacking and defending during a football match."
+      },
+      {
+        "id": "T15",
+        "correct": true,
+        "answer": "The lead supervisor of the thesis was Dr. Sigrid Olthof."
+      },
+      {
+        "id": "T16",
+        "correct": true,
+        "answer": "Players are fitted with a specific harness that carries GNSS tracking devices during training sessions and matches."
+      },
+      {
+        "id": "T18",
+        "correct": true,
+        "answer": "The map projections that can be used to convert geographic coordinates into Cartesian coordinates include Transverse Mercator Projection, Universal Transverse Mercator projection, Lambert conical projection, and Stereographic double projection."
+      },
+      {
+        "id": "V01",
+        "correct": true,
+        "answer": "Figure 1.1 shows mainstream player tracking technology systems that provide position information of moving objects and types of generated raw data. It also mentions that geographic coordinates require extra data processing prior to tactical analysis."
+      },
+      {
+        "id": "V02",
+        "correct": true,
+        "answer": "Figure 1.2 illustrates the formation of opposing teams with tactical variables for intra-team and inter-team coordination. It shows the spatial arrangement of players in a football pitch, highlighting the longitudinal and lateral directions, and the surface area, team length, and team width. The figure also includes a Voronoi diagram, which is used to represent space control, and demonstrates how the pitch is divided into different zones."
+      },
+      {
+        "id": "V03",
+        "correct": true,
+        "answer": "The rotation matrices shown in Figure 2.3 are for clockwise and counterclockwise rotations."
+      },
+      {
+        "id": "V04",
+        "correct": true,
+        "answer": "Table 2.1 provides an overview of different types of Global Navigation Satellite Systems (GNSS). It lists the following systems: \n- Global Positioning System (GPS) from the United States, with 32 active satellites and a precision of 0.3 - 5 meters.\n- GLONASS from Russia, with 24 active satellites and a precision of 2 - 4 meters.\n- Galileo from the European Union, with 24 active satellites and a precision of 1 meter (public) and 0.01 meter (encrypted).\n- BeiDou-3 from China, with 35 active satellites and a precision of 3.6 meters (public) and 0.1 meter (encrypted)."
+      },
+      {
+        "id": "V05",
+        "correct": true,
+        "answer": "Table 3.1 defines match phases by specifying the definition of each phase, including sub-phases. For example, \"In Possession\" is defined as \"HT controls ball possession, originating from transitions or restarts,\" and it includes sub-phases like \"vs High Press\" and \"vs Mid Block.\""
+      },
+      {
+        "id": "V07",
+        "correct": true,
+        "answer": "Figure 3.4 shows the mean differences and 95% CI of pairwise differences between phases with significant difference for tactical behaviour."
+      }
+    ]
   }
 }
