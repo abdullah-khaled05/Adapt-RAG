@@ -1,6 +1,6 @@
 """OCR for scanned pages (pages with no usable text layer).
 
-Uses RapidOCR (ONNX models, runs on CPU, no system install needed). If the
+Uses RapidOCR (PaddleOCR models in ONNX format, runs on CPU, no system install needed). If the
 package is missing, OCR is skipped and the page keeps its empty text, so the
 rest of the system still works (page-image retrieval only).
 """
@@ -14,11 +14,24 @@ from functools import lru_cache
 @lru_cache(maxsize=1)
 def _engine():
     try:
-        from rapidocr_onnxruntime import RapidOCR
+        from rapidocr import RapidOCR  # rapidocr 3.x (all current Python versions)
     except ImportError:
-        warnings.warn("rapidocr-onnxruntime is not installed; scanned pages get no OCR text.")
-        return None
+        try:
+            from rapidocr_onnxruntime import RapidOCR  # older package, Python < 3.13
+        except ImportError:
+            warnings.warn("rapidocr is not installed; scanned pages get no OCR text.")
+            return None
     return RapidOCR()
+
+
+def _results(engine, path: str):
+    """(box, text, confidence) triples from either RapidOCR version."""
+    out = engine(path)
+    if isinstance(out, tuple):  # rapidocr_onnxruntime: (result, elapsed)
+        return out[0] or []
+    if out is None or out.txts is None:  # rapidocr 3.x: RapidOCROutput
+        return []
+    return list(zip(out.boxes.tolist(), out.txts, out.scores))
 
 
 def available() -> bool:
@@ -30,7 +43,7 @@ def ocr_image(path: str, min_confidence: float = 0.5) -> str:
     engine = _engine()
     if engine is None:
         return ""
-    result, _ = engine(path)
+    result = _results(engine, path)
     if not result:
         return ""
     lines = []

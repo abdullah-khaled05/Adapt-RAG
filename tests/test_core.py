@@ -186,7 +186,7 @@ def test_ocr_reads_scanned_page(tmp_path):
     from adapt_rag.ingest import ingest_pdf
 
     if not ocr.available():
-        pytest.skip("rapidocr-onnxruntime not installed")
+        pytest.skip("rapidocr not installed")
     # make a "scanned" PDF: text rendered to an image, no text layer
     src = pymupdf.open()
     page = src.new_page()

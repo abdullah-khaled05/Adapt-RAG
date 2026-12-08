@@ -86,7 +86,8 @@ streamlit run app.py
 
 Upload a PDF in the sidebar (or use the bundled sample `data/report.pdf`). The first time a
 PDF is opened it is rendered and indexed (about 15 s for 68 pages); later visits use the cache in `.cache/`.
-Scanned pages (fewer than 20 words of text) are read with OCR (RapidOCR, about 3 s per page on a CPU).
+Scanned pages (fewer than 20 words of text) are read with OCR (RapidOCR, about 3 s per page on a CPU;
+its models, a few MB, download on first use).
 
 ## Configuration
 
