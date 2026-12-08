@@ -15,3 +15,4 @@ screenshots/
 .DS_Store
 .vscode/
 .idea/
+eval/results_vidore/*/corpus.pdf

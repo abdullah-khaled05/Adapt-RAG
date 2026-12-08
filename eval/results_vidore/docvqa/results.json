@@ -1,0 +1,53 @@
+{
+  "subset": "docvqa",
+  "questions": 100,
+  "pages": 100,
+  "has_text_layer": false,
+  "strategies": {
+    "text": {
+      "n": 100,
+      "hit@1": 0.0,
+      "hit@3": 0.0,
+      "hit@5": 0.0,
+      "mrr": 0.0,
+      "latency_s": 0.0
+    },
+    "clip": {
+      "n": 100,
+      "hit@1": 0.08,
+      "hit@3": 0.14,
+      "hit@5": 0.2,
+      "mrr": 0.136,
+      "latency_s": 0.026
+    },
+    "visual": {
+      "n": 100,
+      "hit@1": 0.08,
+      "hit@3": 0.14,
+      "hit@5": 0.2,
+      "mrr": 0.136,
+      "latency_s": 0.015
+    },
+    "hybrid": {
+      "n": 100,
+      "hit@1": 0.08,
+      "hit@3": 0.14,
+      "hit@5": 0.2,
+      "mrr": 0.136,
+      "latency_s": 0.015
+    },
+    "auto": {
+      "n": 100,
+      "hit@1": 0.08,
+      "hit@3": 0.14,
+      "hit@5": 0.2,
+      "mrr": 0.136,
+      "latency_s": 0.015
+    }
+  },
+  "auto_routes": {
+    "text": 0,
+    "visual": 100,
+    "hybrid": 0
+  }
+}

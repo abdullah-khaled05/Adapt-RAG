@@ -1,0 +1,53 @@
+{
+  "subset": "infovqa",
+  "questions": 100,
+  "pages": 100,
+  "has_text_layer": true,
+  "strategies": {
+    "text": {
+      "n": 100,
+      "hit@1": 0.78,
+      "hit@3": 0.87,
+      "hit@5": 0.9,
+      "mrr": 0.827,
+      "latency_s": 0.013
+    },
+    "clip": {
+      "n": 100,
+      "hit@1": 0.36,
+      "hit@3": 0.56,
+      "hit@5": 0.64,
+      "mrr": 0.476,
+      "latency_s": 0.093
+    },
+    "visual": {
+      "n": 100,
+      "hit@1": 0.36,
+      "hit@3": 0.56,
+      "hit@5": 0.64,
+      "mrr": 0.476,
+      "latency_s": 0.036
+    },
+    "hybrid": {
+      "n": 100,
+      "hit@1": 0.59,
+      "hit@3": 0.71,
+      "hit@5": 0.82,
+      "mrr": 0.682,
+      "latency_s": 0.034
+    },
+    "auto": {
+      "n": 100,
+      "hit@1": 0.75,
+      "hit@3": 0.84,
+      "hit@5": 0.9,
+      "mrr": 0.804,
+      "latency_s": 0.018
+    }
+  },
+  "auto_routes": {
+    "text": 79,
+    "visual": 6,
+    "hybrid": 15
+  }
+}
