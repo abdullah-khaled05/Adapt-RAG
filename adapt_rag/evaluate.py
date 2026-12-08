@@ -143,7 +143,7 @@ def evaluate_answers(rag: AdaptRAG, questions: list[dict]) -> dict:
             details.append({"id": q["id"], "correct": False, "error": str(exc)})
             scored.append(False)
             continue
-        usage = getattr(gen, "last_usage", {})
+        usage = ans.usage
         ok = all(kw.lower() in ans.text.lower() for kw in q["answer_keywords"])
         scored.append(ok)
         latencies.append(ans.timings["generate_s"])
@@ -151,7 +151,8 @@ def evaluate_answers(rag: AdaptRAG, questions: list[dict]) -> dict:
                         "estimated_prompt_tokens": estimate_tokens(
                             q["question"], ans.evidence, rag.settings)["total_tokens"],
                         **usage, "answer": ans.text})
-        print(f"{q['id']}: {'OK ' if ok else 'MISS'} {ans.timings['generate_s']:.0f}s")
+        print(f"{q['id']}: {'OK ' if ok else 'MISS'} {ans.timings['generate_s']:.0f}s"
+              f"  {usage.get('prompt_tokens', '?')} prompt tokens")
     errors = [d["error"] for d in details if "error" in d]
     if errors and len(errors) == len(details):
         return {"skipped": f"Every generation failed. First error: {errors[0]}"}

@@ -46,6 +46,7 @@ class Answer:
     generator: str
     evidence: list[Evidence]
     timings: dict[str, float]
+    usage: dict[str, int] = field(default_factory=dict)  # tokens reported by Ollama
 
 
 def _pin(pages: list[PageScore], pinned: list[int]) -> list[PageScore]:
@@ -180,10 +181,13 @@ class AdaptRAG:
 
     def answer(self, question: str, strategy: str = "auto") -> Answer:
         t0 = time.perf_counter()
-        retrieval, evidence, gen_name, tokens = self.answer_stream(question, strategy)
+        retrieval = self.retrieve(question, strategy)
+        evidence = self.evidence_for(retrieval)
+        gen, _ = self.generator()
         t1 = time.perf_counter()
-        text = "".join(tokens)
+        text = "".join(gen.stream(question, evidence))
         timings = dict(retrieval.timings)
         timings["retrieve_s"] = t1 - t0
         timings["generate_s"] = time.perf_counter() - t1
-        return Answer(text, retrieval, gen_name, evidence, timings)
+        usage = dict(getattr(gen, "last_usage", {}))
+        return Answer(text, retrieval, gen.name, evidence, timings, usage)
