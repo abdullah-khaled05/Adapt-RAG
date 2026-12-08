@@ -62,6 +62,8 @@ class OllamaGenerator:
 
     def __init__(self, settings: Settings):
         self.settings = settings
+        # Exact token counts reported by Ollama for the last answer.
+        self.last_usage: dict[str, int] = {}
 
     def available(self) -> tuple[bool, str]:
         try:
@@ -88,6 +90,7 @@ class OllamaGenerator:
         user = {"role": "user", "content": build_prompt(question, evidence)}
         if images:
             user["images"] = images
+        self.last_usage = {}
         payload = {
             "model": s.llm_model,
             "messages": [{"role": "system", "content": SYSTEM_PROMPT}, user],
@@ -116,6 +119,10 @@ class OllamaGenerator:
                 if token:
                     yield token
                 if data.get("done"):
+                    self.last_usage = {
+                        "prompt_tokens": data.get("prompt_eval_count", 0),
+                        "output_tokens": data.get("eval_count", 0),
+                    }
                     break
 
     def generate(self, question: str, evidence: list[Evidence]) -> str:

@@ -11,6 +11,8 @@ Metrics (per strategy, overall and per question type):
     Route accuracy (auto only) - text questions routed to "text";
                                  visual questions routed to "visual" or "hybrid"
     Latency - mean retrieval time per question (seconds)
+    Tokens  - estimated prompt tokens the answer model would receive
+              (text + page images; see adapt_rag/tokens.py)
 """
 
 from __future__ import annotations
@@ -24,6 +26,7 @@ from pathlib import Path
 
 from .config import ROOT_DIR
 from .pipeline import AdaptRAG
+from .tokens import estimate as estimate_tokens
 
 EVAL_STRATEGIES = ("text", "clip", "visual", "hybrid", "auto")
 KS = (1, 3, 5)
@@ -49,6 +52,9 @@ def summarise(rows: list[dict]) -> dict:
         out[f"hit@{k}"] = round(sum(r["rank"] is not None and r["rank"] <= k for r in rows) / n, 3)
     out["mrr"] = round(sum(1 / r["rank"] for r in rows if r["rank"]) / n, 3)
     out["latency_s"] = round(statistics.mean(r["latency_s"] for r in rows), 3)
+    if "tokens" in rows[0]:
+        out["tokens"] = round(statistics.mean(r["tokens"] for r in rows))
+        out["image_tokens"] = round(statistics.mean(r["image_tokens"] for r in rows))
     return out
 
 
@@ -65,6 +71,7 @@ def run(questions_path: Path, out_dir: Path, answers: bool = False) -> dict:
             r = rag.retrieve(q["question"], strategy, k=10)
             latency = time.perf_counter() - t0
             pages = [p.page for p in r.pages]
+            tok = estimate_tokens(q["question"], rag.evidence_for(r), rag.settings)
             rows.append(
                 {
                     "id": q["id"],
@@ -76,6 +83,8 @@ def run(questions_path: Path, out_dir: Path, answers: bool = False) -> dict:
                     "top5": pages[:5],
                     "gold": q["gold_pages"],
                     "latency_s": latency,
+                    "tokens": tok["total_tokens"],
+                    "image_tokens": tok["image_tokens"],
                     "reasons": " | ".join(r.decision.reasons),
                 }
             )
@@ -134,10 +143,14 @@ def evaluate_answers(rag: AdaptRAG, questions: list[dict]) -> dict:
             details.append({"id": q["id"], "correct": False, "error": str(exc)})
             scored.append(False)
             continue
+        usage = getattr(gen, "last_usage", {})
         ok = all(kw.lower() in ans.text.lower() for kw in q["answer_keywords"])
         scored.append(ok)
         latencies.append(ans.timings["generate_s"])
-        details.append({"id": q["id"], "correct": ok, "answer": ans.text})
+        details.append({"id": q["id"], "correct": ok, "route": ans.retrieval.route,
+                        "estimated_prompt_tokens": estimate_tokens(
+                            q["question"], ans.evidence, rag.settings)["total_tokens"],
+                        **usage, "answer": ans.text})
         print(f"{q['id']}: {'OK ' if ok else 'MISS'} {ans.timings['generate_s']:.0f}s")
     errors = [d["error"] for d in details if "error" in d]
     if errors and len(errors) == len(details):
@@ -147,21 +160,25 @@ def evaluate_answers(rag: AdaptRAG, questions: list[dict]) -> dict:
         "n": len(scored),
         "keyword_accuracy": round(sum(scored) / len(scored), 3) if scored else None,
         "mean_generation_s": round(statistics.mean(latencies), 1) if latencies else None,
+        "mean_prompt_tokens": round(statistics.mean(
+            d["prompt_tokens"] for d in details if d.get("prompt_tokens"))) if any(
+            d.get("prompt_tokens") for d in details) else None,
         "details": details,
     }
 
 
 def to_markdown(results: dict) -> str:
     lines = ["# ADAPT-RAG retrieval evaluation", ""]
-    header = "| Strategy | Subset | n | Hit@1 | Hit@3 | Hit@5 | MRR | Latency (s) |"
-    lines += [header, "|---|---|---|---|---|---|---|---|"]
+    header = "| Strategy | Subset | n | Hit@1 | Hit@3 | Hit@5 | MRR | Latency (s) | Tokens | Image tokens |"
+    lines += [header, "|---|---|---|---|---|---|---|---|---|---|"]
     for strategy, subsets in results["strategies"].items():
         for subset, m in subsets.items():
             if not m:
                 continue
             lines.append(
                 f"| {strategy} | {subset} | {m['n']} | {m['hit@1']:.2f} | {m['hit@3']:.2f} "
-                f"| {m['hit@5']:.2f} | {m['mrr']:.2f} | {m['latency_s']:.3f} |"
+                f"| {m['hit@5']:.2f} | {m['mrr']:.2f} | {m['latency_s']:.3f} "
+                f"| {m.get('tokens', '')} | {m.get('image_tokens', '')} |"
             )
     router = results["router"]
     lines += ["", f"**Router accuracy:** {router['accuracy']:.2f}", ""]
@@ -176,7 +193,8 @@ def to_markdown(results: dict) -> str:
         else:
             lines.append(
                 f"Model `{a['model']}`: keyword accuracy {a['keyword_accuracy']} on {a['n']} "
-                f"questions, mean generation time {a['mean_generation_s']} s."
+                f"questions, mean generation time {a['mean_generation_s']} s, "
+                f"mean prompt tokens (reported by Ollama) {a.get('mean_prompt_tokens')}."
             )
     lines += ["", "Build times (s): " + ", ".join(
         f"{k}={v:.1f}" for k, v in results["build_timings_s"].items())]

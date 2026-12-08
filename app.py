@@ -13,6 +13,7 @@ import streamlit as st
 
 from adapt_rag import STRATEGIES, AdaptRAG, get_settings
 from adapt_rag.generator import ExtractiveGenerator
+from adapt_rag.tokens import estimate as estimate_tokens
 
 SAMPLE_PDF = Path(__file__).resolve().parent / "data" / "report.pdf"
 ROUTE_LABELS = {
@@ -88,7 +89,10 @@ c1, c2, c3 = st.columns(3)
 c1.metric("Pages", len(doc.pages))
 c2.metric("Text chunks", len(rag.text_index.chunks))
 c3.metric("Figure / table captions", n_figures)
-if not doc.has_text:
+n_ocr = sum(p.ocr for p in doc.pages)
+if n_ocr:
+    st.caption(f"Text for {n_ocr} scanned page(s) was read with OCR.")
+if not doc.has_text and not n_ocr:
     st.warning("This PDF has little extractable text (it may be scanned), "
                "so questions will be answered from page images.")
 
@@ -122,6 +126,9 @@ if submitted:
         st.json(decision.signals)
 
     evidence = rag.evidence_for(retrieval)
+    tok = estimate_tokens(question, evidence, settings)
+    st.caption(f"Estimated prompt size: {tok['total_tokens']:,} tokens "
+               f"({tok['text_tokens']:,} text + {tok['image_tokens']:,} from {tok['n_images']} page image(s))")
     if generate:
         st.subheader("Answer")
         t1 = time.perf_counter()
@@ -130,7 +137,10 @@ if submitted:
         except Exception as exc:  # network errors, model errors
             st.error(f"Answer generation failed: {exc}")
             st.write_stream(ExtractiveGenerator().stream(question, evidence))
-        st.caption(f"{gen.name} · {time.perf_counter() - t1:.1f} s")
+        usage = getattr(gen, "last_usage", {})
+        used = (f" · {usage['prompt_tokens']:,} prompt + {usage['output_tokens']:,} answer tokens"
+                if usage.get("prompt_tokens") else "")
+        st.caption(f"{gen.name} · {time.perf_counter() - t1:.1f} s{used}")
 
     st.subheader("Evidence")
     tab_pages, tab_text = st.tabs(["Pages", "Text passages"])

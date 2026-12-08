@@ -7,6 +7,7 @@ is scored (Hit@1/3/5, MRR).
 
 Subsets:
     docvqa   scanned business documents, no text layer -> tests the scanned-PDF path
+             (text comes from ADAPT-RAG's own OCR; set ADAPT_RAG_OCR=0 to disable it)
     infovqa  infographics; the dataset's OCR is added as an invisible text layer,
              so text, visual and hybrid retrieval can all be compared
 
@@ -110,7 +111,10 @@ def main() -> None:
     t0 = time.perf_counter()
     rag = AdaptRAG(pdf.read_bytes(), name=f"vidore_{args.subset}.pdf")
     rag.retrieve("warm up", "hybrid")
-    print(f"Indexed in {time.perf_counter() - t0:.1f} s (text layer: {rag.doc.has_text})")
+    n_ocr = sum(p.ocr for p in rag.doc.pages)
+    source = (f"ADAPT-RAG OCR on {n_ocr} pages" if n_ocr else
+              "dataset OCR (invisible text layer)" if rag.doc.has_text else "none (scanned, OCR off)")
+    print(f"Indexed in {time.perf_counter() - t0:.1f} s (text: {source})")
 
     results_rows = []
     for i, row in enumerate(rows, 1):
@@ -128,7 +132,7 @@ def main() -> None:
 
     summary = {
         "subset": args.subset, "questions": len(rows), "pages": len(pages),
-        "has_text_layer": rag.doc.has_text,
+        "text_source": source,
         "strategies": {s: summarise([r for r in results_rows if r["strategy"] == s])
                        for s in EVAL_STRATEGIES},
         "auto_routes": {route: sum(1 for r in results_rows if r["strategy"] == "auto" and r["route"] == route)
@@ -137,7 +141,7 @@ def main() -> None:
     (out_dir / "results.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
     lines = [f"# ViDoRe {args.subset}: {len(rows)} questions over {len(pages)} pages", "",
-             f"Text layer: {'yes (dataset OCR)' if rag.doc.has_text else 'no (scanned)'}", "",
+             f"Text: {source}", "",
              "| Strategy | Hit@1 | Hit@3 | Hit@5 | MRR | Latency (s) |", "|---|---|---|---|---|---|"]
     for s, m in summary["strategies"].items():
         lines.append(f"| {s} | {m['hit@1']} | {m['hit@3']} | {m['hit@5']} | {m['mrr']} | {m['latency_s']} |")

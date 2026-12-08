@@ -52,6 +52,10 @@ class Settings:
 
     # Ingestion.
     render_zoom: float = 2.0  # 2x = 144 dpi page screenshots
+    # OCR pages whose text layer has fewer words than this (scanned pages).
+    # Set ADAPT_RAG_OCR=0 to turn it off.
+    ocr: bool = field(default_factory=lambda: _env("ADAPT_RAG_OCR", "1") != "0")
+    ocr_min_words: int = 20
 
     # Text chunking (in words).
     chunk_size: int = 180

@@ -2,15 +2,15 @@
   "subset": "docvqa",
   "questions": 100,
   "pages": 100,
-  "has_text_layer": false,
+  "text_source": "ADAPT-RAG OCR on 100 pages",
   "strategies": {
     "text": {
       "n": 100,
-      "hit@1": 0.0,
-      "hit@3": 0.0,
-      "hit@5": 0.0,
-      "mrr": 0.0,
-      "latency_s": 0.0
+      "hit@1": 0.29,
+      "hit@3": 0.42,
+      "hit@5": 0.44,
+      "mrr": 0.362,
+      "latency_s": 0.009
     },
     "clip": {
       "n": 100,
@@ -18,7 +18,7 @@
       "hit@3": 0.14,
       "hit@5": 0.2,
       "mrr": 0.136,
-      "latency_s": 0.026
+      "latency_s": 0.021
     },
     "visual": {
       "n": 100,
@@ -26,28 +26,28 @@
       "hit@3": 0.14,
       "hit@5": 0.2,
       "mrr": 0.136,
-      "latency_s": 0.015
+      "latency_s": 0.021
     },
     "hybrid": {
       "n": 100,
-      "hit@1": 0.08,
-      "hit@3": 0.14,
-      "hit@5": 0.2,
-      "mrr": 0.136,
-      "latency_s": 0.015
+      "hit@1": 0.17,
+      "hit@3": 0.27,
+      "hit@5": 0.31,
+      "mrr": 0.25,
+      "latency_s": 0.021
     },
     "auto": {
       "n": 100,
-      "hit@1": 0.08,
-      "hit@3": 0.14,
-      "hit@5": 0.2,
-      "mrr": 0.136,
+      "hit@1": 0.26,
+      "hit@3": 0.36,
+      "hit@5": 0.39,
+      "mrr": 0.331,
       "latency_s": 0.015
     }
   },
   "auto_routes": {
-    "text": 0,
-    "visual": 100,
-    "hybrid": 0
+    "text": 48,
+    "visual": 4,
+    "hybrid": 48
   }
 }

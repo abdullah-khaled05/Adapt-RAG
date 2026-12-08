@@ -1,181 +1,181 @@
-id,type,reference,strategy,route,rank,top5,gold,latency_s,reasons
-T01,text,False,text,text,1,"[21, 8, 5, 7, 9]",[21],0.0118,Route forced to 'text' by the user.
-T01,text,False,clip,visual,,"[38, 44, 45, 68, 26]",[21],0.0272,Route forced to 'clip' by the user.
-T01,text,False,visual,visual,,"[38, 9, 44, 45, 68]",[21],0.0286,Route forced to 'visual' by the user.
-T01,text,False,hybrid,hybrid,7,"[9, 7, 45, 26, 15]",[21],0.0273,Route forced to 'hybrid' by the user.
-T01,text,False,auto,text,1,"[21, 8, 5, 7, 9]",[21],0.011,Prose question with a confident text match (0.28).
-T02,text,False,text,text,6,"[66, 65, 64, 33, 23]",[42],0.0107,Route forced to 'text' by the user.
-T02,text,False,clip,visual,,"[65, 67, 66, 21, 37]",[42],0.0246,Route forced to 'clip' by the user.
-T02,text,False,visual,visual,,"[65, 66, 67, 9, 21]",[42],0.0227,Route forced to 'visual' by the user.
-T02,text,False,hybrid,hybrid,10,"[66, 65, 68, 9, 67]",[42],0.0288,Route forced to 'hybrid' by the user.
-T02,text,False,auto,text,6,"[66, 65, 64, 33, 23]",[42],0.0118,Prose question with a confident text match (0.34).
-T03,text,False,text,text,1,"[42, 44, 12, 46, 43]",[42],0.0119,Route forced to 'text' by the user.
-T03,text,False,clip,visual,,"[44, 1, 38, 45, 37]",[42],0.0225,Route forced to 'clip' by the user.
-T03,text,False,visual,visual,,"[44, 41, 1, 47, 38]",[42],0.028,Route forced to 'visual' by the user.
-T03,text,False,hybrid,hybrid,7,"[41, 47, 44, 12, 43]",[42],0.0247,Route forced to 'hybrid' by the user.
-T03,text,False,auto,text,1,"[42, 44, 12, 46, 43]",[42],0.0121,Prose question with a confident text match (0.39).
-T04,text,False,text,text,1,"[41, 43, 45, 44, 29]",[41],0.0119,Route forced to 'text' by the user.
-T04,text,False,clip,visual,,"[48, 21, 67, 66, 6]",[41],0.0224,Route forced to 'clip' by the user.
-T04,text,False,visual,visual,,"[66, 31, 44, 65, 45]",[41],0.0284,Route forced to 'visual' by the user.
-T04,text,False,hybrid,hybrid,,"[44, 45, 65, 9, 28]",[41],0.0255,Route forced to 'hybrid' by the user.
-T04,text,False,auto,text,1,"[41, 43, 45, 44, 29]",[41],0.0101,Prose question with a confident text match (0.36).
-T05,text,False,text,text,1,"[46, 49, 58, 52, 57]",[46],0.01,Route forced to 'text' by the user.
-T05,text,False,clip,visual,,"[1, 44, 45, 38, 31]",[46],0.0221,Route forced to 'clip' by the user.
-T05,text,False,visual,visual,8,"[44, 45, 13, 32, 31]",[46],0.0244,Route forced to 'visual' by the user.
-T05,text,False,hybrid,hybrid,2,"[49, 46, 13, 45, 31]",[46],0.0272,Route forced to 'hybrid' by the user.
-T05,text,False,auto,text,1,"[46, 49, 58, 52, 57]",[46],0.0106,Prose question with a confident text match (0.52).
-T06,text,False,text,text,1,"[12, 26, 59, 28, 31]",[12],0.01,Route forced to 'text' by the user.
-T06,text,False,clip,visual,,"[28, 30, 32, 68, 49]",[12],0.0206,Route forced to 'clip' by the user.
-T06,text,False,visual,visual,,"[28, 31, 45, 66, 30]",[12],0.025,Route forced to 'visual' by the user.
-T06,text,False,hybrid,hybrid,,"[28, 31, 32, 66, 45]",[12],0.026,Route forced to 'hybrid' by the user.
-T06,text,False,auto,text,1,"[12, 26, 59, 28, 31]",[12],0.0117,Prose question with a confident text match (0.36).
-T07,text,False,text,text,1,"[23, 10, 65, 22, 64]","[23, 10]",0.0129,Route forced to 'text' by the user.
-T07,text,False,clip,visual,9,"[65, 1, 64, 31, 32]","[23, 10]",0.0292,Route forced to 'clip' by the user.
-T07,text,False,visual,visual,2,"[65, 23, 68, 67, 1]","[23, 10]",0.0266,Route forced to 'visual' by the user.
-T07,text,False,hybrid,hybrid,1,"[23, 65, 68, 66, 9]","[23, 10]",0.0277,Route forced to 'hybrid' by the user.
-T07,text,False,auto,text,1,"[23, 10, 65, 22, 64]","[23, 10]",0.0105,Prose question with a confident text match (0.51).
-T08,text,False,text,text,1,"[64, 53, 4, 33, 59]",[64],0.0103,Route forced to 'text' by the user.
-T08,text,False,clip,visual,,"[21, 67, 31, 1, 30]",[64],0.0234,Route forced to 'clip' by the user.
-T08,text,False,visual,visual,,"[31, 66, 48, 45, 9]",[64],0.0274,Route forced to 'visual' by the user.
-T08,text,False,hybrid,hybrid,6,"[66, 31, 9, 41, 65]",[64],0.0282,Route forced to 'hybrid' by the user.
-T08,text,False,auto,text,1,"[64, 53, 4, 33, 59]",[64],0.0111,Prose question with a confident text match (0.54).
-T09,text,False,text,text,1,"[30, 23, 64, 10, 34]",[30],0.0102,Route forced to 'text' by the user.
-T09,text,False,clip,visual,,"[65, 32, 31, 1, 67]",[30],0.0271,Route forced to 'clip' by the user.
-T09,text,False,visual,visual,,"[65, 31, 67, 66, 23]",[30],0.0273,Route forced to 'visual' by the user.
-T09,text,False,hybrid,hybrid,8,"[65, 23, 31, 66, 68]",[30],0.0281,Route forced to 'hybrid' by the user.
-T09,text,False,auto,text,1,"[30, 23, 64, 10, 34]",[30],0.0103,Prose question with a confident text match (0.47).
-T10,text,False,text,text,2,"[40, 50, 58, 52, 49]",[50],0.01,Route forced to 'text' by the user.
-T10,text,False,clip,visual,,"[1, 38, 44, 45, 13]",[50],0.0256,Route forced to 'clip' by the user.
-T10,text,False,visual,visual,,"[13, 45, 25, 47, 31]",[50],0.028,Route forced to 'visual' by the user.
-T10,text,False,hybrid,hybrid,,"[46, 49, 13, 45, 40]",[50],0.0273,Route forced to 'hybrid' by the user.
-T10,text,False,auto,text,2,"[40, 50, 58, 52, 49]",[50],0.0129,Prose question with a confident text match (0.55).
-T11,text,False,text,text,1,"[58, 26, 33, 64, 27]","[26, 58]",0.0104,Route forced to 'text' by the user.
-T11,text,False,clip,visual,,"[30, 45, 49, 28, 44]","[26, 58]",0.0246,Route forced to 'clip' by the user.
-T11,text,False,visual,visual,,"[67, 68, 65, 30, 25]","[26, 58]",0.0286,Route forced to 'visual' by the user.
-T11,text,False,hybrid,hybrid,10,"[68, 67, 25, 64, 65]","[26, 58]",0.0252,Route forced to 'hybrid' by the user.
-T11,text,False,auto,text,1,"[58, 26, 33, 64, 27]","[26, 58]",0.0104,Prose question with a confident text match (0.53).
-T12,text,False,text,text,3,"[26, 25, 29, 33, 43]","[29, 30]",0.0099,Route forced to 'text' by the user.
-T12,text,False,clip,visual,6,"[66, 21, 67, 1, 49]","[29, 30]",0.0241,Route forced to 'clip' by the user.
-T12,text,False,visual,visual,10,"[31, 28, 45, 44, 66]","[29, 30]",0.024,Route forced to 'visual' by the user.
-T12,text,False,hybrid,hybrid,5,"[28, 44, 45, 31, 30]","[29, 30]",0.0265,Route forced to 'hybrid' by the user.
-T12,text,False,auto,text,3,"[26, 25, 29, 33, 43]","[29, 30]",0.0103,Prose question with a confident text match (0.41).
-T13,text,False,text,text,1,"[1, 3, 52, 53, 36]","[1, 3]",0.0096,Route forced to 'text' by the user.
-T13,text,False,clip,visual,3,"[38, 44, 1, 45, 61]","[1, 3]",0.0251,Route forced to 'clip' by the user.
-T13,text,False,visual,visual,3,"[38, 44, 1, 45, 61]","[1, 3]",0.0255,Route forced to 'visual' by the user.
-T13,text,False,hybrid,hybrid,1,"[1, 53, 38, 61, 7]","[1, 3]",0.0236,Route forced to 'hybrid' by the user.
-T13,text,False,auto,text,1,"[1, 3, 52, 53, 36]","[1, 3]",0.0102,Prose question with a confident text match (0.40).
-T14,text,False,text,text,1,"[14, 53, 49, 58, 52]",[14],0.0104,Route forced to 'text' by the user.
-T14,text,False,clip,visual,,"[45, 44, 1, 38, 49]",[14],0.0269,Route forced to 'clip' by the user.
-T14,text,False,visual,visual,,"[45, 47, 49, 32, 13]",[14],0.0282,Route forced to 'visual' by the user.
-T14,text,False,hybrid,hybrid,10,"[49, 13, 46, 47, 45]",[14],0.0284,Route forced to 'hybrid' by the user.
-T14,text,False,auto,text,1,"[14, 53, 49, 58, 52]",[14],0.0107,Prose question with a confident text match (0.50).
-T15,text,False,text,text,1,"[2, 3, 62, 59, 60]","[2, 3]",0.0097,Route forced to 'text' by the user.
-T15,text,False,clip,visual,1,"[2, 1, 68, 20, 25]","[2, 3]",0.0205,Route forced to 'clip' by the user.
-T15,text,False,visual,visual,1,"[2, 1, 68, 20, 25]","[2, 3]",0.023,Route forced to 'visual' by the user.
-T15,text,False,hybrid,hybrid,1,"[2, 1, 37, 15, 25]","[2, 3]",0.0227,Route forced to 'hybrid' by the user.
-T15,text,False,auto,text,1,"[2, 3, 62, 59, 60]","[2, 3]",0.0105,Prose question with a confident text match (0.38).
-T16,text,False,text,text,1,"[24, 10, 22, 34, 23]",[24],0.0107,Route forced to 'text' by the user.
-T16,text,False,clip,visual,,"[44, 1, 45, 65, 31]",[24],0.0228,Route forced to 'clip' by the user.
-T16,text,False,visual,visual,,"[65, 68, 67, 23, 44]",[24],0.025,Route forced to 'visual' by the user.
-T16,text,False,hybrid,hybrid,,"[68, 23, 65, 67, 34]",[24],0.0257,Route forced to 'hybrid' by the user.
-T16,text,False,auto,text,1,"[24, 10, 22, 34, 23]",[24],0.0143,Prose question with a confident text match (0.51).
-T17,text,False,text,text,2,"[62, 60, 51, 2, 59]","[57, 59, 60, 61]",0.0105,Route forced to 'text' by the user.
-T17,text,False,clip,visual,,"[20, 18, 68, 63, 56]","[57, 59, 60, 61]",0.0213,Route forced to 'clip' by the user.
-T17,text,False,visual,visual,,"[20, 32, 18, 68, 63]","[57, 59, 60, 61]",0.0225,Route forced to 'visual' by the user.
-T17,text,False,hybrid,hybrid,10,"[51, 52, 18, 33, 50]","[57, 59, 60, 61]",0.0249,Route forced to 'hybrid' by the user.
-T17,text,False,auto,hybrid,10,"[51, 52, 18, 33, 50]","[57, 59, 60, 61]",0.0271,Weak text match (0.16); searching page images as well.
-T18,text,False,text,text,1,"[27, 22, 9, 26, 33]",[27],0.0104,Route forced to 'text' by the user.
-T18,text,False,clip,visual,,"[49, 30, 28, 31, 48]",[27],0.0238,Route forced to 'clip' by the user.
-T18,text,False,visual,visual,,"[67, 49, 30, 9, 28]",[27],0.0243,Route forced to 'visual' by the user.
-T18,text,False,hybrid,hybrid,,"[67, 9, 28, 64, 36]",[27],0.0241,Route forced to 'hybrid' by the user.
-T18,text,False,auto,text,1,"[27, 22, 9, 26, 33]",[27],0.0107,Prose question with a confident text match (0.46).
-V01,visual,True,text,text,4,"[43, 31, 37, 9, 22]",[9],0.0097,Route forced to 'text' by the user.
-V01,visual,True,clip,visual,,"[37, 30, 67, 6, 62]",[9],0.0203,Route forced to 'clip' by the user.
-V01,visual,True,visual,visual,1,"[9, 67, 31, 28, 25]",[9],0.0234,Route forced to 'visual' by the user.
-V01,visual,True,hybrid,hybrid,1,"[9, 31, 67, 28, 32]",[9],0.0283,Route forced to 'hybrid' by the user.
-V01,visual,True,auto,visual,1,"[9, 67, 31, 28, 25]",[9],0.0228,Question names Figure 1.1; found on page(s) 9.
-V02,visual,True,text,text,,"[43, 31, 28, 37, 22]",[13],0.0138,Route forced to 'text' by the user.
-V02,visual,True,clip,visual,,"[28, 30, 67, 49, 45]",[13],0.0197,Route forced to 'clip' by the user.
-V02,visual,True,visual,visual,1,"[13, 28, 67, 45, 31]",[13],0.0228,Route forced to 'visual' by the user.
-V02,visual,True,hybrid,hybrid,1,"[13, 31, 28, 67, 66]",[13],0.0235,Route forced to 'hybrid' by the user.
-V02,visual,True,auto,visual,1,"[13, 28, 67, 45, 31]",[13],0.0216,Question names Figure 1.2; found on page(s) 13.
-V03,visual,True,text,text,2,"[27, 28, 26, 25, 68]",[28],0.0143,Route forced to 'text' by the user.
-V03,visual,True,clip,visual,1,"[28, 49, 30, 67, 31]",[28],0.0223,Route forced to 'clip' by the user.
-V03,visual,True,visual,visual,1,"[28, 67, 31, 32, 45]",[28],0.0262,Route forced to 'visual' by the user.
-V03,visual,True,hybrid,hybrid,1,"[28, 31, 32, 68, 25]",[28],0.0231,Route forced to 'hybrid' by the user.
-V03,visual,True,auto,visual,1,"[28, 67, 31, 32, 45]",[28],0.0225,Question names Figure 2.3; found on page(s) 28.
-V04,visual,True,text,text,,"[41, 5, 42, 48, 67]",[23],0.0094,Route forced to 'text' by the user.
-V04,visual,True,clip,visual,9,"[67, 1, 49, 61, 26]",[23],0.0228,Route forced to 'clip' by the user.
-V04,visual,True,visual,visual,1,"[23, 67, 48, 41, 1]",[23],0.0224,Route forced to 'visual' by the user.
-V04,visual,True,hybrid,hybrid,1,"[23, 67, 41, 48, 5]",[23],0.0222,Route forced to 'hybrid' by the user.
-V04,visual,True,auto,hybrid,1,"[23, 67, 41, 48, 5]",[23],0.0219,"Question names Table 2.1; its caption is on page(s) 23. | Tables can be text or images, so both are searched."
-V05,visual,True,text,text,2,"[42, 41, 47, 52, 46]",[41],0.0105,Route forced to 'text' by the user.
-V05,visual,True,clip,visual,6,"[44, 67, 49, 31, 48]",[41],0.027,Route forced to 'clip' by the user.
-V05,visual,True,visual,visual,1,"[41, 49, 67, 48, 47]",[41],0.0275,Route forced to 'visual' by the user.
-V05,visual,True,hybrid,hybrid,1,"[41, 47, 49, 67, 48]",[41],0.0232,Route forced to 'hybrid' by the user.
-V05,visual,True,auto,hybrid,1,"[41, 47, 49, 67, 48]",[41],0.0253,"Question names Table 3.1; its caption is on page(s) 41. | Tables can be text or images, so both are searched."
-V06,visual,True,text,text,2,"[29, 48, 46, 41, 26]",[48],0.0101,Route forced to 'text' by the user.
-V06,visual,True,clip,visual,2,"[67, 48, 49, 37, 30]",[48],0.0228,Route forced to 'clip' by the user.
-V06,visual,True,visual,visual,1,"[48, 67, 41, 23, 49]",[48],0.0223,Route forced to 'visual' by the user.
-V06,visual,True,hybrid,hybrid,1,"[48, 41, 67, 23, 5]",[48],0.0261,Route forced to 'hybrid' by the user.
-V06,visual,True,auto,hybrid,1,"[48, 41, 67, 23, 5]",[48],0.0262,"Question names Table 3.2; its caption is on page(s) 48. | Tables can be text or images, so both are searched."
-V07,visual,True,text,text,,"[43, 31, 28, 9, 24]",[49],0.0101,Route forced to 'text' by the user.
-V07,visual,True,clip,visual,9,"[37, 30, 67, 28, 66]",[49],0.0222,Route forced to 'clip' by the user.
-V07,visual,True,visual,visual,1,"[49, 67, 28, 31, 66]",[49],0.0249,Route forced to 'visual' by the user.
-V07,visual,True,hybrid,hybrid,1,"[49, 31, 28, 67, 66]",[49],0.0227,Route forced to 'hybrid' by the user.
-V07,visual,True,auto,visual,1,"[49, 67, 28, 31, 66]",[49],0.0238,Question names Figure 3.4; found on page(s) 49.
-V08,visual,True,text,text,,"[31, 11, 12, 57, 49]",[32],0.0113,Route forced to 'text' by the user.
-V08,visual,True,clip,visual,,"[1, 44, 45, 25, 13]",[32],0.0241,Route forced to 'clip' by the user.
-V08,visual,True,visual,visual,1,"[32, 45, 13, 25, 31]",[32],0.026,Route forced to 'visual' by the user.
-V08,visual,True,hybrid,hybrid,1,"[32, 31, 49, 46, 45]",[32],0.0259,Route forced to 'hybrid' by the user.
-V08,visual,True,auto,visual,1,"[32, 45, 13, 25, 31]",[32],0.0227,Question names Figure 2.5; found on page(s) 32.
-V09,visual,True,text,text,7,"[43, 24, 29, 59, 26]",[44],0.0106,Route forced to 'text' by the user.
-V09,visual,True,clip,visual,,"[31, 67, 28, 66, 49]",[44],0.0217,Route forced to 'clip' by the user.
-V09,visual,True,visual,visual,1,"[44, 45, 31, 67, 28]",[44],0.023,Route forced to 'visual' by the user.
-V09,visual,True,hybrid,hybrid,1,"[44, 45, 28, 25, 13]",[44],0.0295,Route forced to 'hybrid' by the user.
-V09,visual,True,auto,visual,1,"[44, 45, 31, 67, 28]",[44],0.0295,"Question names Figure 3.1; found on page(s) 44, 45."
-V10,visual,True,text,text,,"[28, 27, 29, 37, 43]",[45],0.0107,Route forced to 'text' by the user.
-V10,visual,True,clip,visual,,"[30, 28, 37, 49, 67]",[45],0.0238,Route forced to 'clip' by the user.
-V10,visual,True,visual,visual,1,"[45, 46, 28, 67, 49]",[45],0.0276,Route forced to 'visual' by the user.
-V10,visual,True,hybrid,hybrid,1,"[45, 46, 28, 31, 67]",[45],0.0245,Route forced to 'hybrid' by the user.
-V10,visual,True,auto,visual,1,"[45, 46, 28, 67, 49]",[45],0.0232,"Question names Figure 3.2; found on page(s) 45, 46."
-V11,visual,True,text,text,,"[48, 46, 27, 31, 12]",[67],0.0116,Route forced to 'text' by the user.
-V11,visual,True,clip,visual,1,"[67, 65, 28, 30, 49]",[67],0.0243,Route forced to 'clip' by the user.
-V11,visual,True,visual,visual,1,"[67, 68, 44, 28, 65]",[67],0.0247,Route forced to 'visual' by the user.
-V11,visual,True,hybrid,hybrid,1,"[67, 68, 31, 46, 49]",[67],0.0227,Route forced to 'hybrid' by the user.
-V11,visual,True,auto,visual,1,"[67, 68, 44, 28, 65]",[67],0.0218,"Question names Figure A-4; found on page(s) 67, 68."
-V12,visual,False,text,text,,"[62, 60, 61, 57, 53]",[25],0.0104,Route forced to 'text' by the user.
-V12,visual,False,clip,visual,1,"[25, 47, 45, 31, 44]",[25],0.0265,Route forced to 'clip' by the user.
-V12,visual,False,visual,visual,1,"[25, 31, 32, 13, 44]",[25],0.0275,Route forced to 'visual' by the user.
-V12,visual,False,hybrid,hybrid,2,"[31, 25, 32, 13, 49]",[25],0.0241,Route forced to 'hybrid' by the user.
-V12,visual,False,auto,hybrid,2,"[31, 25, 32, 13, 49]",[25],0.0236,Visual wording (intent 1.0) but text also matches well.
-V13,visual,False,text,text,2,"[64, 66, 65, 23, 10]",[66],0.0112,Route forced to 'text' by the user.
-V13,visual,False,clip,visual,4,"[48, 67, 49, 66, 31]",[66],0.0289,Route forced to 'clip' by the user.
-V13,visual,False,visual,visual,2,"[67, 66, 65, 48, 49]",[66],0.0295,Route forced to 'visual' by the user.
-V13,visual,False,hybrid,hybrid,1,"[66, 65, 67, 68, 23]",[66],0.0251,Route forced to 'hybrid' by the user.
-V13,visual,False,auto,hybrid,1,"[66, 65, 67, 68, 23]",[66],0.0288,Visual wording (intent 1.0) but text also matches well.
-V14,visual,False,text,text,1,"[22, 27, 26, 10, 9]",[22],0.0108,Route forced to 'text' by the user.
-V14,visual,False,clip,visual,,"[49, 31, 65, 34, 30]",[22],0.0265,Route forced to 'clip' by the user.
-V14,visual,False,visual,visual,2,"[49, 22, 31, 9, 65]",[22],0.0247,Route forced to 'visual' by the user.
-V14,visual,False,hybrid,hybrid,1,"[22, 9, 28, 67, 31]",[22],0.027,Route forced to 'hybrid' by the user.
-V14,visual,False,auto,hybrid,1,"[22, 9, 28, 67, 31]",[22],0.0255,Visual wording (intent 1.0) but text also matches well.
-V15,visual,False,text,text,2,"[47, 49, 46, 53, 41]",[49],0.0105,Route forced to 'text' by the user.
-V15,visual,False,clip,visual,2,"[66, 49, 67, 48, 45]",[49],0.0263,Route forced to 'clip' by the user.
-V15,visual,False,visual,visual,1,"[49, 48, 47, 66, 67]",[49],0.0284,Route forced to 'visual' by the user.
-V15,visual,False,hybrid,hybrid,1,"[49, 47, 48, 41, 53]",[49],0.0296,Route forced to 'hybrid' by the user.
-V15,visual,False,auto,hybrid,1,"[49, 47, 48, 41, 53]",[49],0.0247,Visual wording (intent 1.0) but text also matches well.
-V16,visual,False,text,text,2,"[64, 65, 66, 23, 24]",[65],0.011,Route forced to 'text' by the user.
-V16,visual,False,clip,visual,1,"[65, 1, 31, 32, 13]",[65],0.0254,Route forced to 'clip' by the user.
-V16,visual,False,visual,visual,1,"[65, 31, 67, 45, 44]",[65],0.0241,Route forced to 'visual' by the user.
-V16,visual,False,hybrid,hybrid,1,"[65, 31, 66, 23, 68]",[65],0.0297,Route forced to 'hybrid' by the user.
-V16,visual,False,auto,hybrid,1,"[65, 31, 66, 23, 68]",[65],0.0306,Visual wording (intent 1.0) but text also matches well.
-V17,visual,False,text,text,1,"[47, 46, 12, 44, 50]",[47],0.0116,Route forced to 'text' by the user.
-V17,visual,False,clip,visual,,"[66, 44, 49, 67, 48]",[47],0.0226,Route forced to 'clip' by the user.
-V17,visual,False,visual,visual,1,"[47, 32, 66, 44, 49]",[47],0.0231,Route forced to 'visual' by the user.
-V17,visual,False,hybrid,hybrid,1,"[47, 41, 44, 32, 45]",[47],0.0238,Route forced to 'hybrid' by the user.
-V17,visual,False,auto,hybrid,1,"[47, 41, 44, 32, 45]",[47],0.0298,Visual wording (intent 1.0) but text also matches well.
-V18,visual,False,text,text,1,"[45, 12, 13, 46, 51]","[45, 32]",0.0132,Route forced to 'text' by the user.
-V18,visual,False,clip,visual,7,"[38, 49, 22, 31, 66]","[45, 32]",0.0272,Route forced to 'clip' by the user.
-V18,visual,False,visual,visual,1,"[45, 31, 13, 32, 41]","[45, 32]",0.0261,Route forced to 'visual' by the user.
-V18,visual,False,hybrid,hybrid,1,"[45, 13, 32, 31, 46]","[45, 32]",0.0292,Route forced to 'hybrid' by the user.
-V18,visual,False,auto,hybrid,1,"[45, 13, 32, 31, 46]","[45, 32]",0.0308,Visual wording (intent 1.0) but text also matches well.
+id,type,reference,strategy,route,rank,top5,gold,latency_s,tokens,image_tokens,reasons
+T01,text,False,text,text,1,"[21, 8, 5, 7, 9]",[21],0.0157,2166,0,Route forced to 'text' by the user.
+T01,text,False,clip,visual,,"[38, 44, 45, 68, 26]",[21],0.0448,2543,1928,Route forced to 'clip' by the user.
+T01,text,False,visual,visual,,"[38, 9, 44, 45, 68]",[21],0.0369,2894,1928,Route forced to 'visual' by the user.
+T01,text,False,hybrid,hybrid,7,"[9, 7, 45, 26, 15]",[21],0.0342,4457,1928,Route forced to 'hybrid' by the user.
+T01,text,False,auto,text,1,"[21, 8, 5, 7, 9]",[21],0.0201,2166,0,Prose question with a confident text match (0.28).
+T02,text,False,text,text,6,"[66, 65, 64, 33, 23]",[42],0.017,1231,0,Route forced to 'text' by the user.
+T02,text,False,clip,visual,,"[65, 67, 66, 21, 37]",[42],0.034,2658,1928,Route forced to 'clip' by the user.
+T02,text,False,visual,visual,,"[65, 66, 67, 9, 21]",[42],0.0289,2387,1928,Route forced to 'visual' by the user.
+T02,text,False,hybrid,hybrid,10,"[66, 65, 68, 9, 67]",[42],0.0266,2886,1928,Route forced to 'hybrid' by the user.
+T02,text,False,auto,text,6,"[66, 65, 64, 33, 23]",[42],0.0103,1231,0,Prose question with a confident text match (0.34).
+T03,text,False,text,text,1,"[42, 44, 12, 46, 43]",[42],0.0149,1224,0,Route forced to 'text' by the user.
+T03,text,False,clip,visual,,"[44, 1, 38, 45, 37]",[42],0.0299,2198,1928,Route forced to 'clip' by the user.
+T03,text,False,visual,visual,,"[44, 41, 1, 47, 38]",[42],0.0255,2186,1928,Route forced to 'visual' by the user.
+T03,text,False,hybrid,hybrid,7,"[41, 47, 44, 12, 43]",[42],0.0331,3343,1928,Route forced to 'hybrid' by the user.
+T03,text,False,auto,text,1,"[42, 44, 12, 46, 43]",[42],0.0117,1224,0,Prose question with a confident text match (0.39).
+T04,text,False,text,text,1,"[41, 43, 45, 44, 29]",[41],0.0106,1325,0,Route forced to 'text' by the user.
+T04,text,False,clip,visual,,"[48, 21, 67, 66, 6]",[41],0.0249,2784,1928,Route forced to 'clip' by the user.
+T04,text,False,visual,visual,,"[66, 31, 44, 65, 45]",[41],0.0353,2279,1928,Route forced to 'visual' by the user.
+T04,text,False,hybrid,hybrid,,"[44, 45, 65, 9, 28]",[41],0.0236,3457,1928,Route forced to 'hybrid' by the user.
+T04,text,False,auto,text,1,"[41, 43, 45, 44, 29]",[41],0.0097,1325,0,Prose question with a confident text match (0.36).
+T05,text,False,text,text,1,"[46, 49, 58, 52, 57]",[46],0.0126,1333,0,Route forced to 'text' by the user.
+T05,text,False,clip,visual,,"[1, 44, 45, 38, 31]",[46],0.0375,2204,1928,Route forced to 'clip' by the user.
+T05,text,False,visual,visual,8,"[44, 45, 13, 32, 31]",[46],0.0301,2529,1928,Route forced to 'visual' by the user.
+T05,text,False,hybrid,hybrid,2,"[49, 46, 13, 45, 31]",[46],0.0345,3162,1928,Route forced to 'hybrid' by the user.
+T05,text,False,auto,text,1,"[46, 49, 58, 52, 57]",[46],0.0106,1333,0,Prose question with a confident text match (0.52).
+T06,text,False,text,text,1,"[12, 26, 59, 28, 31]",[12],0.0117,1509,0,Route forced to 'text' by the user.
+T06,text,False,clip,visual,,"[28, 30, 32, 68, 49]",[12],0.0296,2660,1928,Route forced to 'clip' by the user.
+T06,text,False,visual,visual,,"[28, 31, 45, 66, 30]",[12],0.0268,2551,1928,Route forced to 'visual' by the user.
+T06,text,False,hybrid,hybrid,,"[28, 31, 32, 66, 45]",[12],0.0279,3679,1928,Route forced to 'hybrid' by the user.
+T06,text,False,auto,text,1,"[12, 26, 59, 28, 31]",[12],0.0206,1509,0,Prose question with a confident text match (0.36).
+T07,text,False,text,text,1,"[23, 10, 65, 22, 64]","[23, 10]",0.0144,1566,0,Route forced to 'text' by the user.
+T07,text,False,clip,visual,9,"[65, 1, 64, 31, 32]","[23, 10]",0.0366,2369,1928,Route forced to 'clip' by the user.
+T07,text,False,visual,visual,2,"[65, 23, 68, 67, 1]","[23, 10]",0.0335,2688,1928,Route forced to 'visual' by the user.
+T07,text,False,hybrid,hybrid,1,"[23, 65, 68, 66, 9]","[23, 10]",0.0348,3314,1928,Route forced to 'hybrid' by the user.
+T07,text,False,auto,text,1,"[23, 10, 65, 22, 64]","[23, 10]",0.0129,1566,0,Prose question with a confident text match (0.51).
+T08,text,False,text,text,1,"[64, 53, 4, 33, 59]",[64],0.0141,852,0,Route forced to 'text' by the user.
+T08,text,False,clip,visual,,"[21, 67, 31, 1, 30]",[64],0.0299,2849,1928,Route forced to 'clip' by the user.
+T08,text,False,visual,visual,,"[31, 66, 48, 45, 9]",[64],0.0308,2283,1928,Route forced to 'visual' by the user.
+T08,text,False,hybrid,hybrid,6,"[66, 31, 9, 41, 65]",[64],0.0292,2830,1928,Route forced to 'hybrid' by the user.
+T08,text,False,auto,text,1,"[64, 53, 4, 33, 59]",[64],0.0119,852,0,Prose question with a confident text match (0.54).
+T09,text,False,text,text,1,"[30, 23, 64, 10, 34]",[30],0.0172,1542,0,Route forced to 'text' by the user.
+T09,text,False,clip,visual,,"[65, 32, 31, 1, 67]",[30],0.0346,2696,1928,Route forced to 'clip' by the user.
+T09,text,False,visual,visual,,"[65, 31, 67, 66, 23]",[30],0.0295,2424,1928,Route forced to 'visual' by the user.
+T09,text,False,hybrid,hybrid,8,"[65, 23, 31, 66, 68]",[30],0.0286,3227,1928,Route forced to 'hybrid' by the user.
+T09,text,False,auto,text,1,"[30, 23, 64, 10, 34]",[30],0.0124,1542,0,Prose question with a confident text match (0.47).
+T10,text,False,text,text,2,"[40, 50, 58, 52, 49]",[50],0.0125,1372,0,Route forced to 'text' by the user.
+T10,text,False,clip,visual,,"[1, 38, 44, 45, 13]",[50],0.0367,2555,1928,Route forced to 'clip' by the user.
+T10,text,False,visual,visual,,"[13, 45, 25, 47, 31]",[50],0.0286,2865,1928,Route forced to 'visual' by the user.
+T10,text,False,hybrid,hybrid,,"[46, 49, 13, 45, 40]",[50],0.0283,3739,1928,Route forced to 'hybrid' by the user.
+T10,text,False,auto,text,2,"[40, 50, 58, 52, 49]",[50],0.0115,1372,0,Prose question with a confident text match (0.55).
+T11,text,False,text,text,1,"[58, 26, 33, 64, 27]","[26, 58]",0.0162,1568,0,Route forced to 'text' by the user.
+T11,text,False,clip,visual,,"[30, 45, 49, 28, 44]","[26, 58]",0.0488,2705,1928,Route forced to 'clip' by the user.
+T11,text,False,visual,visual,,"[67, 68, 65, 30, 25]","[26, 58]",0.0363,2657,1928,Route forced to 'visual' by the user.
+T11,text,False,hybrid,hybrid,10,"[68, 67, 25, 64, 65]","[26, 58]",0.0384,3827,1928,Route forced to 'hybrid' by the user.
+T11,text,False,auto,text,1,"[58, 26, 33, 64, 27]","[26, 58]",0.0182,1568,0,Prose question with a confident text match (0.53).
+T12,text,False,text,text,3,"[26, 25, 29, 33, 43]","[29, 30]",0.0155,1278,0,Route forced to 'text' by the user.
+T12,text,False,clip,visual,6,"[66, 21, 67, 1, 49]","[29, 30]",0.0308,2578,1928,Route forced to 'clip' by the user.
+T12,text,False,visual,visual,10,"[31, 28, 45, 44, 66]","[29, 30]",0.0304,2554,1928,Route forced to 'visual' by the user.
+T12,text,False,hybrid,hybrid,5,"[28, 44, 45, 31, 30]","[29, 30]",0.0293,3378,1928,Route forced to 'hybrid' by the user.
+T12,text,False,auto,text,3,"[26, 25, 29, 33, 43]","[29, 30]",0.0122,1278,0,Prose question with a confident text match (0.41).
+T13,text,False,text,text,1,"[1, 3, 52, 53, 36]","[1, 3]",0.0118,1290,0,Route forced to 'text' by the user.
+T13,text,False,clip,visual,3,"[38, 44, 1, 45, 61]","[1, 3]",0.028,2539,1928,Route forced to 'clip' by the user.
+T13,text,False,visual,visual,3,"[38, 44, 1, 45, 61]","[1, 3]",0.0261,2539,1928,Route forced to 'visual' by the user.
+T13,text,False,hybrid,hybrid,1,"[1, 53, 38, 61, 7]","[1, 3]",0.0259,3060,1928,Route forced to 'hybrid' by the user.
+T13,text,False,auto,text,1,"[1, 3, 52, 53, 36]","[1, 3]",0.0135,1290,0,Prose question with a confident text match (0.40).
+T14,text,False,text,text,1,"[14, 53, 49, 58, 52]",[14],0.0131,1399,0,Route forced to 'text' by the user.
+T14,text,False,clip,visual,,"[45, 44, 1, 38, 49]",[14],0.0274,2525,1928,Route forced to 'clip' by the user.
+T14,text,False,visual,visual,,"[45, 47, 49, 32, 13]",[14],0.028,2806,1928,Route forced to 'visual' by the user.
+T14,text,False,hybrid,hybrid,10,"[49, 13, 46, 47, 45]",[14],0.0271,3466,1928,Route forced to 'hybrid' by the user.
+T14,text,False,auto,text,1,"[14, 53, 49, 58, 52]",[14],0.0117,1399,0,Prose question with a confident text match (0.50).
+T15,text,False,text,text,1,"[2, 3, 62, 59, 60]","[2, 3]",0.0122,1046,0,Route forced to 'text' by the user.
+T15,text,False,clip,visual,1,"[2, 1, 68, 20, 25]","[2, 3]",0.0264,2179,1928,Route forced to 'clip' by the user.
+T15,text,False,visual,visual,1,"[2, 1, 68, 20, 25]","[2, 3]",0.0272,2179,1928,Route forced to 'visual' by the user.
+T15,text,False,hybrid,hybrid,1,"[2, 1, 37, 15, 25]","[2, 3]",0.0278,2784,1928,Route forced to 'hybrid' by the user.
+T15,text,False,auto,text,1,"[2, 3, 62, 59, 60]","[2, 3]",0.0107,1046,0,Prose question with a confident text match (0.38).
+T16,text,False,text,text,1,"[24, 10, 22, 34, 23]",[24],0.0153,1346,0,Route forced to 'text' by the user.
+T16,text,False,clip,visual,,"[44, 1, 45, 65, 31]",[24],0.0343,2205,1928,Route forced to 'clip' by the user.
+T16,text,False,visual,visual,,"[65, 68, 67, 23, 44]",[24],0.0353,2529,1928,Route forced to 'visual' by the user.
+T16,text,False,hybrid,hybrid,,"[68, 23, 65, 67, 34]",[24],0.0358,3641,1928,Route forced to 'hybrid' by the user.
+T16,text,False,auto,text,1,"[24, 10, 22, 34, 23]",[24],0.0137,1346,0,Prose question with a confident text match (0.51).
+T17,text,False,text,text,2,"[62, 60, 51, 2, 59]","[57, 59, 60, 61]",0.0145,980,0,Route forced to 'text' by the user.
+T17,text,False,clip,visual,,"[20, 18, 68, 63, 56]","[57, 59, 60, 61]",0.0329,2922,1928,Route forced to 'clip' by the user.
+T17,text,False,visual,visual,,"[20, 32, 18, 68, 63]","[57, 59, 60, 61]",0.0271,2883,1928,Route forced to 'visual' by the user.
+T17,text,False,hybrid,hybrid,10,"[51, 52, 18, 33, 50]","[57, 59, 60, 61]",0.0256,3256,1928,Route forced to 'hybrid' by the user.
+T17,text,False,auto,hybrid,10,"[51, 52, 18, 33, 50]","[57, 59, 60, 61]",0.0263,3256,1928,Weak text match (0.16); searching page images as well.
+T18,text,False,text,text,1,"[27, 22, 9, 26, 33]",[27],0.0161,1467,0,Route forced to 'text' by the user.
+T18,text,False,clip,visual,,"[49, 30, 28, 31, 48]",[27],0.0421,2516,1928,Route forced to 'clip' by the user.
+T18,text,False,visual,visual,,"[67, 49, 30, 9, 28]",[27],0.0365,2639,1928,Route forced to 'visual' by the user.
+T18,text,False,hybrid,hybrid,,"[67, 9, 28, 64, 36]",[27],0.0343,3616,1928,Route forced to 'hybrid' by the user.
+T18,text,False,auto,text,1,"[27, 22, 9, 26, 33]",[27],0.0118,1467,0,Prose question with a confident text match (0.46).
+V01,visual,True,text,text,4,"[43, 31, 37, 9, 22]",[9],0.0105,1189,0,Route forced to 'text' by the user.
+V01,visual,True,clip,visual,,"[37, 30, 67, 6, 62]",[9],0.0244,2391,1928,Route forced to 'clip' by the user.
+V01,visual,True,visual,visual,1,"[9, 67, 31, 28, 25]",[9],0.0238,2828,1928,Route forced to 'visual' by the user.
+V01,visual,True,hybrid,hybrid,1,"[9, 31, 67, 28, 32]",[9],0.0237,3251,1928,Route forced to 'hybrid' by the user.
+V01,visual,True,auto,visual,1,"[9, 67, 31, 28, 25]",[9],0.0243,2828,1928,Question names Figure 1.1; found on page(s) 9.
+V02,visual,True,text,text,,"[43, 31, 28, 37, 22]",[13],0.0086,1011,0,Route forced to 'text' by the user.
+V02,visual,True,clip,visual,,"[28, 30, 67, 49, 45]",[13],0.0198,2653,1928,Route forced to 'clip' by the user.
+V02,visual,True,visual,visual,1,"[13, 28, 67, 45, 31]",[13],0.0206,2814,1928,Route forced to 'visual' by the user.
+V02,visual,True,hybrid,hybrid,1,"[13, 31, 28, 67, 66]",[13],0.0226,3218,1928,Route forced to 'hybrid' by the user.
+V02,visual,True,auto,visual,1,"[13, 28, 67, 45, 31]",[13],0.0224,2814,1928,Question names Figure 1.2; found on page(s) 13.
+V03,visual,True,text,text,2,"[27, 28, 26, 25, 68]",[28],0.0116,1304,0,Route forced to 'text' by the user.
+V03,visual,True,clip,visual,1,"[28, 49, 30, 67, 31]",[28],0.0268,2627,1928,Route forced to 'clip' by the user.
+V03,visual,True,visual,visual,1,"[28, 67, 31, 32, 45]",[28],0.0252,2784,1928,Route forced to 'visual' by the user.
+V03,visual,True,hybrid,hybrid,1,"[28, 31, 32, 68, 25]",[28],0.0256,3205,1928,Route forced to 'hybrid' by the user.
+V03,visual,True,auto,visual,1,"[28, 67, 31, 32, 45]",[28],0.0273,2784,1928,Question names Figure 2.3; found on page(s) 28.
+V04,visual,True,text,text,,"[41, 5, 42, 48, 67]",[23],0.0127,1779,0,Route forced to 'text' by the user.
+V04,visual,True,clip,visual,9,"[67, 1, 49, 61, 26]",[23],0.0211,2488,1928,Route forced to 'clip' by the user.
+V04,visual,True,visual,visual,1,"[23, 67, 48, 41, 1]",[23],0.0231,2807,1928,Route forced to 'visual' by the user.
+V04,visual,True,hybrid,hybrid,1,"[23, 67, 41, 48, 5]",[23],0.0258,4363,1928,Route forced to 'hybrid' by the user.
+V04,visual,True,auto,hybrid,1,"[23, 67, 41, 48, 5]",[23],0.0279,4363,1928,"Question names Table 2.1; its caption is on page(s) 23. | Tables can be text or images, so both are searched."
+V05,visual,True,text,text,2,"[42, 41, 47, 52, 46]",[41],0.0099,1342,0,Route forced to 'text' by the user.
+V05,visual,True,clip,visual,6,"[44, 67, 49, 31, 48]",[41],0.023,2482,1928,Route forced to 'clip' by the user.
+V05,visual,True,visual,visual,1,"[41, 49, 67, 48, 47]",[41],0.0243,2325,1928,Route forced to 'visual' by the user.
+V05,visual,True,hybrid,hybrid,1,"[41, 47, 49, 67, 48]",[41],0.0248,3059,1928,Route forced to 'hybrid' by the user.
+V05,visual,True,auto,hybrid,1,"[41, 47, 49, 67, 48]",[41],0.0299,3059,1928,"Question names Table 3.1; its caption is on page(s) 41. | Tables can be text or images, so both are searched."
+V06,visual,True,text,text,2,"[29, 48, 46, 41, 26]",[48],0.0102,1250,0,Route forced to 'text' by the user.
+V06,visual,True,clip,visual,2,"[67, 48, 49, 37, 30]",[48],0.0264,2722,1928,Route forced to 'clip' by the user.
+V06,visual,True,visual,visual,1,"[48, 67, 41, 23, 49]",[48],0.0235,2722,1928,Route forced to 'visual' by the user.
+V06,visual,True,hybrid,hybrid,1,"[48, 41, 67, 23, 5]",[48],0.0227,2972,1928,Route forced to 'hybrid' by the user.
+V06,visual,True,auto,hybrid,1,"[48, 41, 67, 23, 5]",[48],0.0307,2972,1928,"Question names Table 3.2; its caption is on page(s) 48. | Tables can be text or images, so both are searched."
+V07,visual,True,text,text,,"[43, 31, 28, 9, 24]",[49],0.0096,1350,0,Route forced to 'text' by the user.
+V07,visual,True,clip,visual,9,"[37, 30, 67, 28, 66]",[49],0.0218,2391,1928,Route forced to 'clip' by the user.
+V07,visual,True,visual,visual,1,"[49, 67, 28, 31, 66]",[49],0.0226,2622,1928,Route forced to 'visual' by the user.
+V07,visual,True,hybrid,hybrid,1,"[49, 31, 28, 67, 66]",[49],0.0232,3205,1928,Route forced to 'hybrid' by the user.
+V07,visual,True,auto,visual,1,"[49, 67, 28, 31, 66]",[49],0.0218,2622,1928,Question names Figure 3.4; found on page(s) 49.
+V08,visual,True,text,text,,"[31, 11, 12, 57, 49]",[32],0.0096,1072,0,Route forced to 'text' by the user.
+V08,visual,True,clip,visual,,"[1, 44, 45, 25, 13]",[32],0.0268,2195,1928,Route forced to 'clip' by the user.
+V08,visual,True,visual,visual,1,"[32, 45, 13, 25, 31]",[32],0.023,2860,1928,Route forced to 'visual' by the user.
+V08,visual,True,hybrid,hybrid,1,"[32, 31, 49, 46, 45]",[32],0.0234,3209,1928,Route forced to 'hybrid' by the user.
+V08,visual,True,auto,visual,1,"[32, 45, 13, 25, 31]",[32],0.024,2860,1928,Question names Figure 2.5; found on page(s) 32.
+V09,visual,True,text,text,7,"[43, 24, 29, 59, 26]",[44],0.0154,1382,0,Route forced to 'text' by the user.
+V09,visual,True,clip,visual,,"[31, 67, 28, 66, 49]",[44],0.0317,2555,1928,Route forced to 'clip' by the user.
+V09,visual,True,visual,visual,1,"[44, 45, 31, 67, 28]",[44],0.0258,2523,1928,Route forced to 'visual' by the user.
+V09,visual,True,hybrid,hybrid,1,"[44, 45, 28, 25, 13]",[44],0.0259,3554,1928,Route forced to 'hybrid' by the user.
+V09,visual,True,auto,visual,1,"[44, 45, 31, 67, 28]",[44],0.0258,2523,1928,"Question names Figure 3.1; found on page(s) 44, 45."
+V10,visual,True,text,text,,"[28, 27, 29, 37, 43]",[45],0.01,1011,0,Route forced to 'text' by the user.
+V10,visual,True,clip,visual,,"[30, 28, 37, 49, 67]",[45],0.0244,2658,1928,Route forced to 'clip' by the user.
+V10,visual,True,visual,visual,1,"[45, 46, 28, 67, 49]",[45],0.0232,2869,1928,Route forced to 'visual' by the user.
+V10,visual,True,hybrid,hybrid,1,"[45, 46, 28, 31, 67]",[45],0.0231,3680,1928,Route forced to 'hybrid' by the user.
+V10,visual,True,auto,visual,1,"[45, 46, 28, 67, 49]",[45],0.0247,2869,1928,"Question names Figure 3.2; found on page(s) 45, 46."
+V11,visual,True,text,text,,"[48, 46, 27, 31, 12]",[67],0.009,1413,0,Route forced to 'text' by the user.
+V11,visual,True,clip,visual,1,"[67, 65, 28, 30, 49]",[67],0.0308,2649,1928,Route forced to 'clip' by the user.
+V11,visual,True,visual,visual,1,"[67, 68, 44, 28, 65]",[67],0.0204,2644,1928,Route forced to 'visual' by the user.
+V11,visual,True,hybrid,hybrid,1,"[67, 68, 31, 46, 49]",[67],0.0202,3671,1928,Route forced to 'hybrid' by the user.
+V11,visual,True,auto,visual,1,"[67, 68, 44, 28, 65]",[67],0.0247,2644,1928,"Question names Figure A-4; found on page(s) 67, 68."
+V12,visual,False,text,text,,"[62, 60, 61, 57, 53]",[25],0.0194,1027,0,Route forced to 'text' by the user.
+V12,visual,False,clip,visual,1,"[25, 47, 45, 31, 44]",[25],0.0552,2623,1928,Route forced to 'clip' by the user.
+V12,visual,False,visual,visual,1,"[25, 31, 32, 13, 44]",[25],0.0357,2410,1928,Route forced to 'visual' by the user.
+V12,visual,False,hybrid,hybrid,2,"[31, 25, 32, 13, 49]",[25],0.0333,3252,1928,Route forced to 'hybrid' by the user.
+V12,visual,False,auto,hybrid,2,"[31, 25, 32, 13, 49]",[25],0.0355,3252,1928,Visual wording (intent 1.0) but text also matches well.
+V13,visual,False,text,text,2,"[64, 66, 65, 23, 10]",[66],0.0178,1106,0,Route forced to 'text' by the user.
+V13,visual,False,clip,visual,4,"[48, 67, 49, 66, 31]",[66],0.0504,2730,1928,Route forced to 'clip' by the user.
+V13,visual,False,visual,visual,2,"[67, 66, 65, 48, 49]",[66],0.0478,2520,1928,Route forced to 'visual' by the user.
+V13,visual,False,hybrid,hybrid,1,"[66, 65, 67, 68, 23]",[66],0.0522,2761,1928,Route forced to 'hybrid' by the user.
+V13,visual,False,auto,hybrid,1,"[66, 65, 67, 68, 23]",[66],0.0618,2761,1928,Visual wording (intent 1.0) but text also matches well.
+V14,visual,False,text,text,1,"[22, 27, 26, 10, 9]",[22],0.016,1472,0,Route forced to 'text' by the user.
+V14,visual,False,clip,visual,,"[49, 31, 65, 34, 30]",[22],0.0464,2403,1928,Route forced to 'clip' by the user.
+V14,visual,False,visual,visual,2,"[49, 22, 31, 9, 65]",[22],0.0603,2719,1928,Route forced to 'visual' by the user.
+V14,visual,False,hybrid,hybrid,1,"[22, 9, 28, 67, 31]",[22],0.0491,3518,1928,Route forced to 'hybrid' by the user.
+V14,visual,False,auto,hybrid,1,"[22, 9, 28, 67, 31]",[22],0.0433,3518,1928,Visual wording (intent 1.0) but text also matches well.
+V15,visual,False,text,text,2,"[47, 49, 46, 53, 41]",[49],0.0152,1521,0,Route forced to 'text' by the user.
+V15,visual,False,clip,visual,2,"[66, 49, 67, 48, 45]",[49],0.4919,2365,1928,Route forced to 'clip' by the user.
+V15,visual,False,visual,visual,1,"[49, 48, 47, 66, 67]",[49],0.0307,2575,1928,Route forced to 'visual' by the user.
+V15,visual,False,hybrid,hybrid,1,"[49, 47, 48, 41, 53]",[49],0.0302,3224,1928,Route forced to 'hybrid' by the user.
+V15,visual,False,auto,hybrid,1,"[49, 47, 48, 41, 53]",[49],0.0306,3224,1928,Visual wording (intent 1.0) but text also matches well.
+V16,visual,False,text,text,2,"[64, 65, 66, 23, 24]",[65],0.0124,1312,0,Route forced to 'text' by the user.
+V16,visual,False,clip,visual,1,"[65, 1, 31, 32, 13]",[65],0.024,2368,1928,Route forced to 'clip' by the user.
+V16,visual,False,visual,visual,1,"[65, 31, 67, 45, 44]",[65],0.0242,2424,1928,Route forced to 'visual' by the user.
+V16,visual,False,hybrid,hybrid,1,"[65, 31, 66, 23, 68]",[65],0.0261,3103,1928,Route forced to 'hybrid' by the user.
+V16,visual,False,auto,hybrid,1,"[65, 31, 66, 23, 68]",[65],0.0243,3103,1928,Visual wording (intent 1.0) but text also matches well.
+V17,visual,False,text,text,1,"[47, 46, 12, 44, 50]",[47],0.0098,1274,0,Route forced to 'text' by the user.
+V17,visual,False,clip,visual,,"[66, 44, 49, 67, 48]",[47],0.0278,2219,1928,Route forced to 'clip' by the user.
+V17,visual,False,visual,visual,1,"[47, 32, 66, 44, 49]",[47],0.0229,2810,1928,Route forced to 'visual' by the user.
+V17,visual,False,hybrid,hybrid,1,"[47, 41, 44, 32, 45]",[47],0.0234,3054,1928,Route forced to 'hybrid' by the user.
+V17,visual,False,auto,hybrid,1,"[47, 41, 44, 32, 45]",[47],0.0226,3054,1928,Visual wording (intent 1.0) but text also matches well.
+V18,visual,False,text,text,1,"[45, 12, 13, 46, 51]","[45, 32]",0.0116,1410,0,Route forced to 'text' by the user.
+V18,visual,False,clip,visual,7,"[38, 49, 22, 31, 66]","[45, 32]",0.0306,2688,1928,Route forced to 'clip' by the user.
+V18,visual,False,visual,visual,1,"[45, 31, 13, 32, 41]","[45, 32]",0.0292,2596,1928,Route forced to 'visual' by the user.
+V18,visual,False,hybrid,hybrid,1,"[45, 13, 32, 31, 46]","[45, 32]",0.0275,3403,1928,Route forced to 'hybrid' by the user.
+V18,visual,False,auto,hybrid,1,"[45, 13, 32, 31, 46]","[45, 32]",0.0311,3403,1928,Visual wording (intent 1.0) but text also matches well.

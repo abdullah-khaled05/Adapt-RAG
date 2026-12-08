@@ -2,7 +2,7 @@
   "subset": "infovqa",
   "questions": 100,
   "pages": 100,
-  "has_text_layer": true,
+  "text_source": "dataset OCR (invisible text layer)",
   "strategies": {
     "text": {
       "n": 100,
@@ -10,7 +10,7 @@
       "hit@3": 0.87,
       "hit@5": 0.9,
       "mrr": 0.827,
-      "latency_s": 0.013
+      "latency_s": 0.01
     },
     "clip": {
       "n": 100,
@@ -18,7 +18,7 @@
       "hit@3": 0.56,
       "hit@5": 0.64,
       "mrr": 0.476,
-      "latency_s": 0.093
+      "latency_s": 0.026
     },
     "visual": {
       "n": 100,
@@ -26,7 +26,7 @@
       "hit@3": 0.56,
       "hit@5": 0.64,
       "mrr": 0.476,
-      "latency_s": 0.036
+      "latency_s": 0.026
     },
     "hybrid": {
       "n": 100,
@@ -34,7 +34,7 @@
       "hit@3": 0.71,
       "hit@5": 0.82,
       "mrr": 0.682,
-      "latency_s": 0.034
+      "latency_s": 0.025
     },
     "auto": {
       "n": 100,
@@ -42,7 +42,7 @@
       "hit@3": 0.84,
       "hit@5": 0.9,
       "mrr": 0.804,
-      "latency_s": 0.018
+      "latency_s": 0.012
     }
   },
   "auto_routes": {

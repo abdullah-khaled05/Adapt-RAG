@@ -14,6 +14,7 @@ from pathlib import Path
 
 import pymupdf
 
+from .ocr import ocr_image
 from .config import Settings, get_settings
 
 # "Figure 1.2", "Fig. 3", "Table 2.1", "Figure A-2", "Chart 4.1" ...
@@ -22,7 +23,7 @@ REFERENCE_PATTERN = re.compile(
     re.IGNORECASE,
 )
 
-MANIFEST_VERSION = 3
+MANIFEST_VERSION = 4
 
 
 def normalise_kind(kind: str) -> str:
@@ -47,6 +48,7 @@ class Page:
     n_drawings: int  # number of vector drawing operations (charts, tables)
     captions: list[Caption] = field(default_factory=list)
     image_spans: list[tuple[float, float]] = field(default_factory=list)
+    ocr: bool = False  # True when the text came from OCR of the page image
 
     @property
     def visual_density(self) -> float:
@@ -194,15 +196,21 @@ def ingest_pdf(
             if not image_path.exists():
                 pdf_page.get_pixmap(matrix=matrix).save(str(image_path))
             coverage, n_drawings, spans = _analyse_page(pdf_page)
+            text, used_ocr = pdf_page.get_text("text"), False
+            if settings.ocr and len(text.split()) < settings.ocr_min_words:
+                ocr_text = ocr_image(str(image_path))
+                if len(ocr_text.split()) > len(text.split()):
+                    text, used_ocr = ocr_text, True
             pages.append(
                 Page(
                     number=index + 1,
-                    text=pdf_page.get_text("text"),
+                    text=text,
                     image_path=str(image_path),
                     image_coverage=round(coverage, 3),
                     n_drawings=n_drawings,
                     captions=_extract_captions(pdf_page),
                     image_spans=spans,
+                    ocr=used_ocr,
                 )
             )
 

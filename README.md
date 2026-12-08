@@ -30,6 +30,33 @@ The router picks the correct route for 97% of questions and adds no noticeable l
 Reproduce with `python -m adapt_rag.evaluate`. Sensitivity to the fusion weights and router
 threshold: `python eval/sweep.py` (Hit@1 stays between 0.83 and 0.86 across all settings tried).
 
+### Token cost of each route
+
+Estimated prompt tokens sent to the answer model per question (text + page images;
+see [`adapt_rag/tokens.py`](adapt_rag/tokens.py)):
+
+| Strategy | Mean tokens (all) | Text questions | Visual questions | Image tokens (all) |
+|---|---|---|---|---|
+| Text only | 1,326 | | | 0 |
+| Hybrid (always both) | 3,356 | 3,396 | 3,317 | 1,928 |
+| **Adaptive router (auto)** | **2,262** | **1,487** | 3,036 | 1,018 |
+
+Routing uses a third fewer tokens than always sending page images (hybrid) while being far more
+accurate: text questions skip the ~1,900 image tokens almost entirely.
+
+### Public benchmark (ViDoRe)
+
+`python eval/vidore.py --subset infovqa|docvqa --limit 100` checks page retrieval on
+[ViDoRe](https://huggingface.co/vidore) test sets (100 questions over 100 pages; results in
+[`eval/results_vidore/`](eval/results_vidore)):
+
+| Set | Text | CLIP | Hybrid | Auto (Hit@1) |
+|---|---|---|---|---|
+| InfoVQA (infographics, dataset OCR layer) | 0.78 | 0.36 | 0.59 | 0.75 |
+| DocVQA (scanned, ADAPT-RAG OCR) | 0.29 | 0.08 | 0.17 | 0.26 |
+
+Without OCR every DocVQA strategy reached only 0.08, since CLIP cannot read small print.
+
 > Caveat: the question set is small and was written for one document, and thresholds were
 > checked on the same set. Treat the numbers as indicative.
 
@@ -59,6 +86,7 @@ streamlit run app.py
 
 Upload a PDF in the sidebar (or use the bundled sample `data/report.pdf`). The first time a
 PDF is opened it is rendered and indexed (about 15 s for 68 pages); later visits use the cache in `.cache/`.
+Scanned pages (fewer than 20 words of text) are read with OCR (RapidOCR, about 3 s per page on a CPU).
 
 ## Configuration
 
@@ -71,6 +99,7 @@ Set environment variables to change models without touching code:
 | `ADAPT_RAG_TEXT_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Text embedding model |
 | `ADAPT_RAG_VISUAL_MODEL` | `openai/clip-vit-base-patch32` | Page-image embedding model |
 | `ADAPT_RAG_CACHE` | `.cache` | Where screenshots and embeddings are stored |
+| `ADAPT_RAG_OCR` | `1` | Set to `0` to turn off OCR of scanned pages |
 
 Router thresholds and fusion weights live in [`adapt_rag/config.py`](adapt_rag/config.py).
 
@@ -83,6 +112,8 @@ adapt_rag/
   models.py      lazy loading of the embedding models
   indexes.py     TextIndex (dense + TF-IDF), VisualIndex (CLIP), CaptionIndex, rank fusion
   router.py      AdaptiveRouter: chooses text / visual / hybrid and explains why
+  ocr.py         OCR for scanned pages (RapidOCR)
+  tokens.py      prompt-token estimate per route (text + page images)
   generator.py   OllamaGenerator (vision-language answers) + extractive fallback
   pipeline.py    AdaptRAG: ingest → route → retrieve → generate
   evaluate.py    retrieval metrics (Hit@k, MRR, router accuracy, latency)

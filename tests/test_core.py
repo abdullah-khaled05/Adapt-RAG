@@ -163,3 +163,40 @@ def test_ollama_unavailable_message(settings):
     settings.ollama_url = "http://127.0.0.1:9"
     ok, message = OllamaGenerator(settings).available()
     assert not ok and "ollama" in message.lower()
+
+
+def test_image_tokens_follow_qwen_patch_rule(tmp_path):
+    from PIL import Image
+
+    from adapt_rag.tokens import image_tokens, text_tokens
+
+    path = tmp_path / "page.png"
+    Image.new("RGB", (2048, 1400)).save(path)
+    # shrunk to 1024 x 700 -> rounded to 1036 x 700 -> 37 x 25 patches + 2 markers
+    assert image_tokens(str(path), 1024) == 37 * 25 + 2
+    assert text_tokens("abcd" * 10) == 10
+
+
+def test_ocr_reads_scanned_page(tmp_path):
+    import pymupdf
+    import pytest
+
+    from adapt_rag import ocr
+    from adapt_rag.config import Settings
+    from adapt_rag.ingest import ingest_pdf
+
+    if not ocr.available():
+        pytest.skip("rapidocr-onnxruntime not installed")
+    # make a "scanned" PDF: text rendered to an image, no text layer
+    src = pymupdf.open()
+    page = src.new_page()
+    page.insert_textbox(pymupdf.Rect(72, 72, 520, 300),
+                        "Quarterly revenue rose to 42 million dollars in the northern region "
+                        "while operating costs fell sharply.", fontsize=16)
+    pix = page.get_pixmap(dpi=150)
+    scan = pymupdf.open()
+    scan.new_page(width=page.rect.width, height=page.rect.height).insert_image(
+        page.rect, stream=pix.tobytes("png"))
+    doc = ingest_pdf(scan.tobytes(), name="scan.pdf", settings=Settings(cache_dir=tmp_path))
+    assert doc.pages[0].ocr
+    assert "revenue" in doc.pages[0].text.lower()
